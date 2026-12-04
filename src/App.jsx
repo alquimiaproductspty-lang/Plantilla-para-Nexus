@@ -171,24 +171,24 @@ export default function App() {
   const telefonoHref = `tel:${TALLER_CONFIG.telefonoDisplay.replace(/[^+\d]/g, '')}`;
 
   return (
-    <div className="min-h-screen bg-[#0B0F19] text-slate-100 flex flex-col">
+    <div className="min-h-screen bg-[#09090B] text-zinc-100 flex flex-col">
       {/* =====================================================================
           1. HEADER STICKY MINIMALISTA
       ===================================================================== */}
-      <header className="sticky top-0 z-40 bg-[#0B0F19]/90 backdrop-blur-md border-b border-[#1F2937]">
+      <header className="sticky top-0 z-40 bg-[#09090B]/90 backdrop-blur-md border-b border-[#27272A]">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
           <a
             href="#inicio"
             className="flex items-center gap-2.5 min-w-0 group focus:outline-none"
           >
-            <span className="w-9 h-9 rounded-lg bg-[#111827] border border-[#1F2937] flex items-center justify-center shrink-0 group-hover:border-[#2563EB]/70 transition-colors">
+            <span className="w-9 h-9 rounded-lg bg-[#121215] border border-[#27272A] flex items-center justify-center shrink-0 group-hover:border-[#2563EB]/70 transition-colors">
               <Wrench className="w-4 h-4 text-[#2563EB]" aria-hidden="true" />
             </span>
             <div className="min-w-0">
               <span className="block font-bold text-sm sm:text-base text-white tracking-tight truncate">
                 {TALLER_CONFIG.nombre}
               </span>
-              <span className="hidden sm:block text-xs text-slate-400 truncate">
+              <span className="hidden sm:block text-xs text-zinc-400 truncate">
                 {TALLER_CONFIG.ciudadZona}
               </span>
             </div>
@@ -200,7 +200,7 @@ export default function App() {
               e.preventDefault();
               irAlCotizador();
             }}
-            className="shrink-0 inline-flex items-center justify-center gap-1.5 bg-[#2563EB] hover:bg-blue-500 active:bg-blue-700 text-white text-xs sm:text-sm font-semibold px-3.5 sm:px-4 py-2.5 rounded-lg transition-colors shadow-sm shadow-blue-950/50"
+            className="shrink-0 inline-flex items-center justify-center gap-1.5 bg-[#2563EB] hover:bg-blue-500 active:bg-blue-700 text-white text-xs sm:text-sm font-semibold px-3.5 sm:px-4 py-2.5 rounded-lg transition-colors shadow-sm shadow-black/40"
           >
             Cotizar ahora
             <ChevronRight className="w-4 h-4" aria-hidden="true" />
@@ -214,8 +214,8 @@ export default function App() {
         =================================================================== */}
         <section
           id="inicio"
-          className={`relative overflow-hidden border-b border-[#1F2937] ${
-            mostrarHeroImage ? 'bg-[#0B0F19]' : 'bg-industrial-grid'
+          className={`relative overflow-hidden border-b border-[#27272A] ${
+            mostrarHeroImage ? 'bg-[#09090B]' : 'bg-industrial-grid'
           }`}
         >
           {/* Foto de fondo opcional oscurecida para máxima legibilidad */}
@@ -227,30 +227,30 @@ export default function App() {
                 onError={() => setHeroImgFallida(true)}
                 className="w-full h-full object-cover object-center opacity-45"
               />
-              <div className="absolute inset-0 bg-gradient-to-b from-[#0B0F19]/85 via-[#0B0F19]/80 to-[#0B0F19]" />
-              <div className="absolute inset-0 bg-gradient-to-r from-[#0B0F19]/90 via-[#0B0F19]/60 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-b from-[#09090B]/85 via-[#09090B]/80 to-[#09090B]" />
+              <div className="absolute inset-0 bg-gradient-to-r from-[#09090B]/90 via-[#09090B]/60 to-transparent" />
             </div>
           )}
 
-          {/* Sutil resplandor industrial superior */}
+          {/* Sutil iluminación neutra superior */}
           <div
-            className="pointer-events-none absolute inset-x-0 -top-24 h-72 bg-gradient-to-b from-[#2563EB]/15 via-[#2563EB]/5 to-transparent blur-2xl"
+            className="pointer-events-none absolute inset-x-0 -top-24 h-72 bg-gradient-to-b from-white/[0.03] via-transparent to-transparent blur-2xl"
             aria-hidden="true"
           />
 
           <div className="relative max-w-5xl mx-auto px-4 sm:px-6 pt-8 pb-10 sm:pt-14 sm:pb-16">
             {/* Badge Google Maps */}
-            <div className="inline-flex items-center gap-2 max-w-full rounded-full bg-[#111827] border border-[#1F2937] px-3.5 py-1.5 mb-5 shadow-sm">
+            <div className="inline-flex items-center gap-2 max-w-full rounded-full bg-[#121215] border border-[#27272A] px-3.5 py-1.5 mb-5 shadow-sm">
               <Star
                 className="w-3.5 h-3.5 fill-[#F59E0B] text-[#F59E0B] shrink-0"
                 aria-hidden="true"
               />
-              <span className="text-xs sm:text-sm font-medium text-slate-200 leading-tight">
+              <span className="text-xs sm:text-sm font-medium text-zinc-200 leading-tight">
                 <strong className="text-[#F59E0B] font-semibold">
                   {TALLER_CONFIG.ratingGoogle}
                 </strong>{' '}
                 ({TALLER_CONFIG.cantidadResenas} reseñas en Google) •{' '}
-                <span className="text-slate-300">{TALLER_CONFIG.ciudadZona}</span>
+                <span className="text-zinc-300">{TALLER_CONFIG.ciudadZona}</span>
               </span>
             </div>
 
@@ -260,7 +260,7 @@ export default function App() {
             </h1>
 
             {/* Subtítulo enfocado en transparencia y rapidez */}
-            <p className="mt-4 text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
+            <p className="mt-4 text-base sm:text-lg text-zinc-300 leading-relaxed max-w-2xl">
               Te damos un presupuesto claro antes de desarmar tu vehículo. Mecánica confiable,
               repuestos de calidad y atención rápida para que vuelvas a rodar con seguridad.
             </p>
@@ -273,7 +273,7 @@ export default function App() {
                   e.preventDefault();
                   irAlCotizador();
                 }}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-[#2563EB] hover:bg-blue-500 active:bg-blue-700 text-white font-semibold text-base px-6 py-3.5 rounded-xl transition-colors shadow-lg shadow-blue-950/40"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-[#16A34A] hover:bg-[#15803D] active:bg-[#166534] text-white font-semibold text-base px-6 py-3.5 rounded-xl transition-colors shadow-lg shadow-black/40"
               >
                 <MessageCircle className="w-5 h-5 shrink-0" aria-hidden="true" />
                 Pre-cotizar por WhatsApp
@@ -283,7 +283,7 @@ export default function App() {
                 href={TALLER_CONFIG.linkWaze}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-[#111827] hover:bg-[#182135] active:bg-[#0f1625] text-slate-100 font-semibold text-base px-6 py-3.5 rounded-xl border border-[#1F2937] hover:border-slate-600 transition-colors"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-[#121215] hover:bg-[#1C1C21] active:bg-[#18181B] text-zinc-100 font-semibold text-base px-6 py-3.5 rounded-xl border border-[#27272A] hover:border-[#2563EB]/60 transition-colors"
               >
                 <Navigation className="w-5 h-5 text-[#2563EB] shrink-0" aria-hidden="true" />
                 Cómo llegar (Waze)
@@ -291,7 +291,7 @@ export default function App() {
             </div>
 
             {/* Indicadores rápidos de confianza */}
-            <div className="mt-7 pt-5 border-t border-[#1F2937]/80 flex flex-wrap gap-x-6 gap-y-2.5 text-xs sm:text-sm text-slate-400">
+            <div className="mt-7 pt-5 border-t border-[#27272A]/80 flex flex-wrap gap-x-6 gap-y-2.5 text-xs sm:text-sm text-zinc-400">
               <span className="inline-flex items-center gap-1.5">
                 <CheckCircle2 className="w-4 h-4 text-[#2563EB] shrink-0" aria-hidden="true" />
                 Presupuesto previo sin compromiso
@@ -311,11 +311,11 @@ export default function App() {
         {/* ===================================================================
             3. PRE-COTIZADOR INTELIGENTE A WHATSAPP (#cotizador)
         =================================================================== */}
-        <section id="cotizador" className="py-10 sm:py-16 border-b border-[#1F2937]">
+        <section id="cotizador" className="py-10 sm:py-16 border-b border-[#27272A]">
           <div className="max-w-3xl mx-auto px-4 sm:px-6">
-            <div className="bg-[#111827] border border-[#1F2937] rounded-2xl overflow-hidden shadow-2xl shadow-black/40">
+            <div className="bg-[#121215] border border-[#27272A] rounded-2xl overflow-hidden shadow-2xl shadow-black/50">
               {/* Barra superior de énfasis */}
-              <div className="h-1 w-full bg-[#2563EB]" aria-hidden="true" />
+              <div className="h-1 w-full bg-[#16A34A]" aria-hidden="true" />
 
               <div className="p-5 sm:p-8">
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
@@ -323,13 +323,13 @@ export default function App() {
                     <Zap className="w-3.5 h-3.5" aria-hidden="true" />
                     Cotización rápida en 20 segundos
                   </span>
-                  <span className="text-xs text-slate-400">Respuesta directa por WhatsApp</span>
+                  <span className="text-xs text-zinc-400">Respuesta directa por WhatsApp</span>
                 </div>
 
                 <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
                   Pre-cotiza tu reparación ahora
                 </h2>
-                <p className="mt-1.5 text-sm sm:text-base text-slate-400">
+                <p className="mt-1.5 text-sm sm:text-base text-zinc-400">
                   Indica los datos básicos de tu auto para enviarte el estimado y disponibilidad sin
                   perder tiempo.
                 </p>
@@ -339,7 +339,7 @@ export default function App() {
                   <div>
                     <label
                       htmlFor="servicio"
-                      className="block text-sm font-medium text-slate-200 mb-1.5"
+                      className="block text-sm font-medium text-zinc-200 mb-1.5"
                     >
                       Servicio requerido
                     </label>
@@ -348,10 +348,10 @@ export default function App() {
                       name="servicio"
                       value={servicio}
                       onChange={(e) => setServicio(e.target.value)}
-                      className="w-full h-12 rounded-xl bg-[#0B0F19] border border-[#1F2937] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/30 focus:outline-none px-3.5 text-base text-white transition-colors"
+                      className="w-full h-12 rounded-xl bg-[#09090B] border border-[#27272A] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/30 focus:outline-none px-3.5 text-base text-white transition-colors"
                     >
                       {SERVICIOS_COTIZADOR.map((opcion) => (
-                        <option key={opcion} value={opcion} className="bg-[#0B0F19] text-white">
+                        <option key={opcion} value={opcion} className="bg-[#09090B] text-white">
                           {opcion}
                         </option>
                       ))}
@@ -363,7 +363,7 @@ export default function App() {
                     <div className="sm:col-span-2">
                       <label
                         htmlFor="vehiculo"
-                        className="block text-sm font-medium text-slate-200 mb-1.5"
+                        className="block text-sm font-medium text-zinc-200 mb-1.5"
                       >
                         Marca y modelo del vehículo
                       </label>
@@ -381,10 +381,10 @@ export default function App() {
                           }
                         }}
                         placeholder="Ej. Toyota Hilux, Hyundai i10, Kia Picanto"
-                        className={`w-full h-12 rounded-xl bg-[#0B0F19] border px-3.5 text-base text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 transition-colors ${
+                        className={`w-full h-12 rounded-xl bg-[#09090B] border px-3.5 text-base text-white placeholder:text-zinc-500 focus:outline-none focus:ring-2 transition-colors ${
                           errores.vehiculo
                             ? 'border-red-500 focus:border-red-500 focus:ring-red-500/30'
-                            : 'border-[#1F2937] focus:border-[#2563EB] focus:ring-[#2563EB]/30'
+                            : 'border-[#27272A] focus:border-[#2563EB] focus:ring-[#2563EB]/30'
                         }`}
                       />
                       {errores.vehiculo && (
@@ -398,7 +398,7 @@ export default function App() {
                     <div>
                       <label
                         htmlFor="anio"
-                        className="block text-sm font-medium text-slate-200 mb-1.5"
+                        className="block text-sm font-medium text-zinc-200 mb-1.5"
                       >
                         Año del vehículo
                       </label>
@@ -417,10 +417,10 @@ export default function App() {
                           }
                         }}
                         placeholder="Ej. 2019"
-                        className={`w-full h-12 rounded-xl bg-[#0B0F19] border px-3.5 text-base text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 transition-colors ${
+                        className={`w-full h-12 rounded-xl bg-[#09090B] border px-3.5 text-base text-white placeholder:text-zinc-500 focus:outline-none focus:ring-2 transition-colors ${
                           errores.anio
                             ? 'border-red-500 focus:border-red-500 focus:ring-red-500/30'
-                            : 'border-[#1F2937] focus:border-[#2563EB] focus:ring-[#2563EB]/30'
+                            : 'border-[#27272A] focus:border-[#2563EB] focus:ring-[#2563EB]/30'
                         }`}
                       />
                       {errores.anio && (
@@ -436,10 +436,10 @@ export default function App() {
                   <div>
                     <label
                       htmlFor="detalle"
-                      className="block text-sm font-medium text-slate-200 mb-1.5"
+                      className="block text-sm font-medium text-zinc-200 mb-1.5"
                     >
                       Síntoma o detalle breve{' '}
-                      <span className="text-slate-500 font-normal">(opcional)</span>
+                      <span className="text-zinc-500 font-normal">(opcional)</span>
                     </label>
                     <textarea
                       id="detalle"
@@ -448,7 +448,7 @@ export default function App() {
                       value={detalle}
                       onChange={(e) => setDetalle(e.target.value)}
                       placeholder="Ej. Suena al frenar, luz de Check Engine encendida, el aire dejó de enfriar..."
-                      className="w-full rounded-xl bg-[#0B0F19] border border-[#1F2937] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/30 focus:outline-none px-3.5 py-2.5 text-base text-white placeholder:text-slate-500 resize-none transition-colors"
+                      className="w-full rounded-xl bg-[#09090B] border border-[#27272A] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/30 focus:outline-none px-3.5 py-2.5 text-base text-white placeholder:text-zinc-500 resize-none transition-colors"
                     />
                   </div>
 
@@ -456,19 +456,19 @@ export default function App() {
                   <div className="pt-1">
                     <button
                       type="submit"
-                      className="w-full inline-flex items-center justify-center gap-2.5 bg-[#2563EB] hover:bg-blue-500 active:bg-blue-700 text-white font-bold text-base px-6 py-4 rounded-xl transition-colors shadow-lg shadow-blue-950/50 cursor-pointer"
+                      className="w-full inline-flex items-center justify-center gap-2.5 bg-[#16A34A] hover:bg-[#15803D] active:bg-[#166534] text-white font-bold text-base px-6 py-4 rounded-xl transition-colors shadow-lg shadow-black/40 cursor-pointer"
                     >
                       <MessageCircle className="w-5 h-5 shrink-0" aria-hidden="true" />
                       Enviar pre-cotización por WhatsApp
                     </button>
 
-                    <p className="mt-2.5 text-center text-xs text-slate-400">
+                    <p className="mt-2.5 text-center text-xs text-zinc-400">
                       Se abrirá WhatsApp con tu solicitud ordenada y lista para cotizar. Sin
                       compromiso.
                     </p>
 
                     {ultimoEnlaceWa && (
-                      <div className="mt-3 p-3 rounded-xl bg-[#0B0F19] border border-[#1F2937] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-300">
+                      <div className="mt-3 p-3 rounded-xl bg-[#09090B] border border-[#27272A] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-zinc-300">
                         <span className="inline-flex items-center gap-1.5 text-emerald-400 font-medium">
                           <CheckCircle2 className="w-4 h-4 shrink-0" aria-hidden="true" />
                           Pre-cotización lista para enviar.
@@ -494,7 +494,7 @@ export default function App() {
         {/* ===================================================================
             4. GRID DE SERVICIOS (6 TARJETAS DESDE TALLER_CONFIG)
         =================================================================== */}
-        <section id="servicios" className="py-12 sm:py-16 border-b border-[#1F2937]">
+        <section id="servicios" className="py-12 sm:py-16 border-b border-[#27272A]">
           <div className="max-w-5xl mx-auto px-4 sm:px-6">
             <div className="max-w-2xl">
               <span className="text-xs font-semibold uppercase tracking-widest text-[#2563EB]">
@@ -503,7 +503,7 @@ export default function App() {
               <h2 className="mt-1.5 text-2xl sm:text-3xl font-bold text-white tracking-tight">
                 Servicios mecánicos con diagnóstico preciso
               </h2>
-              <p className="mt-2 text-sm sm:text-base text-slate-400">
+              <p className="mt-2 text-sm sm:text-base text-zinc-400">
                 Atendemos vehículos sedán, SUV y pick-up con equipo de diagnóstico profesional.
               </p>
             </div>
@@ -514,21 +514,21 @@ export default function App() {
                 return (
                   <article
                     key={item.id || item.titulo}
-                    className="group bg-[#111827] border border-[#1F2937] hover:border-[#2563EB]/60 rounded-xl p-5 flex flex-col justify-between transition-colors"
+                    className="group bg-[#121215] border border-[#27272A] hover:border-[#2563EB]/60 rounded-xl p-5 flex flex-col justify-between transition-colors"
                   >
                     <div>
-                      <div className="w-10 h-10 rounded-lg bg-[#0B0F19] border border-[#1F2937] group-hover:border-[#2563EB]/50 flex items-center justify-center text-[#2563EB] transition-colors">
+                      <div className="w-10 h-10 rounded-lg bg-[#09090B] border border-[#27272A] group-hover:border-[#2563EB]/50 flex items-center justify-center text-[#2563EB] transition-colors">
                         <IconoServicio className="w-5 h-5" aria-hidden="true" />
                       </div>
                       <h3 className="mt-4 text-lg font-bold text-white tracking-tight">
                         {item.titulo}
                       </h3>
-                      <p className="mt-1.5 text-sm text-slate-400 leading-relaxed">
+                      <p className="mt-1.5 text-sm text-zinc-400 leading-relaxed">
                         {item.descripcion}
                       </p>
                     </div>
 
-                    <div className="mt-4 pt-3 border-t border-[#1F2937]/80">
+                    <div className="mt-4 pt-3 border-t border-[#27272A]/80">
                       <button
                         type="button"
                         onClick={() => irAlCotizador(item.servicioCotizador)}
@@ -548,7 +548,7 @@ export default function App() {
         {/* ===================================================================
             5. BLOQUE DE CONFIANZA Y GARANTÍA + 3 RESEÑAS REALES DE GOOGLE
         =================================================================== */}
-        <section id="garantia" className="py-12 sm:py-16 bg-[#111827]/40 border-b border-[#1F2937]">
+        <section id="garantia" className="py-12 sm:py-16 bg-[#121215]/45 border-b border-[#27272A]">
           <div className="max-w-5xl mx-auto px-4 sm:px-6">
             <div className="max-w-2xl">
               <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-[#F59E0B] bg-[#F59E0B]/10 border border-[#F59E0B]/25 px-2.5 py-1 rounded-md">
@@ -565,32 +565,32 @@ export default function App() {
               {PILARES_CONFIANZA.map(({ titulo, descripcion, Icono }) => (
                 <div
                   key={titulo}
-                  className="bg-[#111827] border border-[#1F2937] rounded-xl p-5"
+                  className="bg-[#121215] border border-[#27272A] rounded-xl p-5"
                 >
-                  <div className="w-10 h-10 rounded-lg bg-[#2563EB]/10 border border-[#2563EB]/25 flex items-center justify-center text-[#2563EB]">
+                  <div className="w-10 h-10 rounded-lg bg-[#09090B] border border-[#27272A] flex items-center justify-center text-[#2563EB]">
                     <Icono className="w-5 h-5" aria-hidden="true" />
                   </div>
                   <h3 className="mt-4 text-base sm:text-lg font-bold text-white leading-snug">
                     {titulo}
                   </h3>
-                  <p className="mt-1.5 text-sm text-slate-400 leading-relaxed">{descripcion}</p>
+                  <p className="mt-1.5 text-sm text-zinc-400 leading-relaxed">{descripcion}</p>
                 </div>
               ))}
             </div>
 
             {/* 3 Reseñas reales de Google Maps */}
-            <div className="mt-10 pt-8 border-t border-[#1F2937]">
+            <div className="mt-10 pt-8 border-t border-[#27272A]">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
                 <div>
                   <h3 className="text-lg sm:text-xl font-bold text-white">
                     Opiniones verificadas en Google Maps
                   </h3>
-                  <div className="mt-1 flex items-center gap-2 text-sm text-slate-300">
+                  <div className="mt-1 flex items-center gap-2 text-sm text-zinc-300">
                     <Estrellas cantidad={5} size={15} />
                     <span className="font-semibold text-[#F59E0B]">
                       {TALLER_CONFIG.ratingGoogle}
                     </span>
-                    <span className="text-slate-400">
+                    <span className="text-zinc-400">
                       • {TALLER_CONFIG.cantidadResenas} reseñas de clientes
                     </span>
                   </div>
@@ -600,7 +600,7 @@ export default function App() {
                   href={TALLER_CONFIG.linkGoogleMaps}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition-colors"
+                  className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#2563EB] hover:text-blue-400 transition-colors"
                 >
                   Ver todas en Google Maps
                   <ExternalLink className="w-4 h-4 text-[#2563EB]" aria-hidden="true" />
@@ -611,21 +611,21 @@ export default function App() {
                 {TALLER_CONFIG.resenasReales.map((resena, idx) => (
                   <blockquote
                     key={`${resena.autor}-${idx}`}
-                    className="bg-[#0B0F19] border border-[#1F2937] rounded-xl p-5 flex flex-col justify-between"
+                    className="bg-[#09090B] border border-[#27272A] rounded-xl p-5 flex flex-col justify-between"
                   >
                     <div>
                       <div className="flex items-center justify-between gap-2">
                         <Estrellas cantidad={resena.estrellas} size={14} />
-                        <span className="text-[11px] font-medium text-slate-400 bg-[#111827] border border-[#1F2937] px-2 py-0.5 rounded">
+                        <span className="text-[11px] font-medium text-zinc-400 bg-[#121215] border border-[#27272A] px-2 py-0.5 rounded">
                           Google
                         </span>
                       </div>
-                      <p className="mt-3 text-sm text-slate-200 leading-relaxed">
+                      <p className="mt-3 text-sm text-zinc-200 leading-relaxed">
                         &ldquo;{resena.texto}&rdquo;
                       </p>
                     </div>
-                    <footer className="mt-4 pt-3 border-t border-[#1F2937]/70 flex items-center gap-2.5">
-                      <span className="w-7 h-7 rounded-full bg-[#111827] border border-[#1F2937] text-xs font-bold text-slate-200 flex items-center justify-center shrink-0">
+                    <footer className="mt-4 pt-3 border-t border-[#27272A]/70 flex items-center gap-2.5">
+                      <span className="w-7 h-7 rounded-full bg-[#121215] border border-[#27272A] text-xs font-bold text-zinc-200 flex items-center justify-center shrink-0">
                         {resena.autor.charAt(0).toUpperCase()}
                       </span>
                       <span className="text-sm font-semibold text-white">{resena.autor}</span>
@@ -642,7 +642,7 @@ export default function App() {
         =================================================================== */}
         <section id="ubicacion" className="py-12 sm:py-16">
           <div className="max-w-5xl mx-auto px-4 sm:px-6">
-            <div className="bg-[#111827] border border-[#1F2937] rounded-2xl p-5 sm:p-8">
+            <div className="bg-[#121215] border border-[#27272A] rounded-2xl p-5 sm:p-8">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                 {/* Información de ubicación, horario y contacto */}
                 <div className="lg:col-span-7 space-y-5">
@@ -657,13 +657,13 @@ export default function App() {
 
                   <div className="space-y-4 text-sm sm:text-base">
                     <div className="flex items-start gap-3">
-                      <span className="w-9 h-9 rounded-lg bg-[#0B0F19] border border-[#1F2937] flex items-center justify-center shrink-0 text-[#2563EB] mt-0.5">
+                      <span className="w-9 h-9 rounded-lg bg-[#09090B] border border-[#27272A] flex items-center justify-center shrink-0 text-[#2563EB] mt-0.5">
                         <MapPin className="w-4 h-4" aria-hidden="true" />
                       </span>
                       <div>
                         <p className="font-semibold text-white">{TALLER_CONFIG.ciudadZona}</p>
                         {TALLER_CONFIG.direccionDetalle && (
-                          <p className="text-sm text-slate-400 mt-0.5">
+                          <p className="text-sm text-zinc-400 mt-0.5">
                             {TALLER_CONFIG.direccionDetalle}
                           </p>
                         )}
@@ -671,24 +671,24 @@ export default function App() {
                     </div>
 
                     <div className="flex items-start gap-3">
-                      <span className="w-9 h-9 rounded-lg bg-[#0B0F19] border border-[#1F2937] flex items-center justify-center shrink-0 text-[#2563EB] mt-0.5">
+                      <span className="w-9 h-9 rounded-lg bg-[#09090B] border border-[#27272A] flex items-center justify-center shrink-0 text-[#2563EB] mt-0.5">
                         <Clock className="w-4 h-4" aria-hidden="true" />
                       </span>
                       <div>
                         <p className="font-semibold text-white">Horario de atención</p>
-                        <p className="text-sm text-slate-300 mt-0.5">{TALLER_CONFIG.horario}</p>
+                        <p className="text-sm text-zinc-300 mt-0.5">{TALLER_CONFIG.horario}</p>
                       </div>
                     </div>
 
                     <div className="flex items-start gap-3">
-                      <span className="w-9 h-9 rounded-lg bg-[#0B0F19] border border-[#1F2937] flex items-center justify-center shrink-0 text-[#2563EB] mt-0.5">
+                      <span className="w-9 h-9 rounded-lg bg-[#09090B] border border-[#27272A] flex items-center justify-center shrink-0 text-[#2563EB] mt-0.5">
                         <Phone className="w-4 h-4" aria-hidden="true" />
                       </span>
                       <div>
                         <p className="font-semibold text-white">Teléfono / WhatsApp</p>
                         <a
                           href={telefonoHref}
-                          className="text-sm text-slate-300 hover:text-white underline-offset-2 hover:underline mt-0.5 inline-block"
+                          className="text-sm text-[#2563EB] hover:text-blue-400 underline-offset-2 hover:underline mt-0.5 inline-block font-medium"
                         >
                           {TALLER_CONFIG.telefonoDisplay}
                         </a>
@@ -697,8 +697,8 @@ export default function App() {
                   </div>
 
                   {/* Badges de métodos de pago en Panamá */}
-                  <div className="pt-4 border-t border-[#1F2937]">
-                    <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">
+                  <div className="pt-4 border-t border-[#27272A]">
+                    <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-3">
                       <CreditCard className="w-4 h-4 text-[#2563EB]" aria-hidden="true" />
                       Métodos de pago en Panamá
                     </div>
@@ -706,24 +706,24 @@ export default function App() {
                       {metodosPago.map((metodo) => (
                         <span
                           key={metodo}
-                          className="inline-flex items-center px-3 py-1.5 rounded-lg bg-[#0B0F19] border border-[#1F2937] text-xs sm:text-sm font-semibold text-slate-200"
+                          className="inline-flex items-center px-3 py-1.5 rounded-lg bg-[#09090B] border border-[#27272A] text-xs sm:text-sm font-semibold text-zinc-200"
                         >
                           {metodo}
                         </span>
                       ))}
                     </div>
-                    <p className="mt-2 text-xs text-slate-400">
+                    <p className="mt-2 text-xs text-zinc-400">
                       Aceptamos {metodosPago.join(' • ')}
                     </p>
                   </div>
                 </div>
 
                 {/* Dos botones grandes de navegación */}
-                <div className="lg:col-span-5 bg-[#0B0F19] border border-[#1F2937] rounded-xl p-5 space-y-3">
+                <div className="lg:col-span-5 bg-[#09090B] border border-[#27272A] rounded-xl p-5 space-y-3">
                   <p className="text-sm font-semibold text-white">
                     Llega directo sin perderte
                   </p>
-                  <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed">
                     Abre la ruta en tu app favorita de navegación y te esperamos en el taller.
                   </p>
 
@@ -732,7 +732,7 @@ export default function App() {
                       href={TALLER_CONFIG.linkWaze}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-full inline-flex items-center justify-center gap-2.5 bg-[#2563EB] hover:bg-blue-500 active:bg-blue-700 text-white font-bold text-base px-5 py-4 rounded-xl transition-colors shadow-md shadow-blue-950/40"
+                      className="w-full inline-flex items-center justify-center gap-2.5 bg-[#2563EB] hover:bg-blue-500 active:bg-blue-700 text-white font-bold text-base px-5 py-4 rounded-xl transition-colors shadow-md shadow-black/40"
                     >
                       <Navigation className="w-5 h-5 shrink-0" aria-hidden="true" />
                       Abrir en Waze
@@ -742,7 +742,7 @@ export default function App() {
                       href={TALLER_CONFIG.linkGoogleMaps}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-full inline-flex items-center justify-center gap-2.5 bg-[#111827] hover:bg-[#1a2438] active:bg-[#0f1625] text-slate-100 font-bold text-base px-5 py-4 rounded-xl border border-[#1F2937] hover:border-slate-600 transition-colors"
+                      className="w-full inline-flex items-center justify-center gap-2.5 bg-[#121215] hover:bg-[#1C1C21] active:bg-[#18181B] text-zinc-100 font-bold text-base px-5 py-4 rounded-xl border border-[#27272A] hover:border-[#2563EB]/60 transition-colors"
                     >
                       <MapPin className="w-5 h-5 text-[#2563EB] shrink-0" aria-hidden="true" />
                       Abrir en Google Maps
@@ -756,8 +756,8 @@ export default function App() {
       </main>
 
       {/* Footer minimalista con espacio extra en móvil para no quedar detrás de la barra fija */}
-      <footer className="border-t border-[#1F2937] bg-[#0B0F19] py-6 pb-24 md:pb-8">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <footer className="border-t border-[#27272A] bg-[#09090B] py-6 pb-24 md:pb-8">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-zinc-500">
           <p>
             © {new Date().getFullYear()} {TALLER_CONFIG.nombre}. Todos los derechos reservados.
           </p>
@@ -770,14 +770,14 @@ export default function App() {
       ===================================================================== */}
       <nav
         aria-label="Acciones rápidas móviles"
-        className="fixed bottom-0 inset-x-0 z-50 md:hidden bg-[#0B0F19]/95 backdrop-blur-md border-t border-[#1F2937] px-3 pt-2.5 pb-safe shadow-[0_-8px_24px_rgba(0,0,0,0.45)]"
+        className="fixed bottom-0 inset-x-0 z-50 md:hidden bg-[#09090B]/95 backdrop-blur-md border-t border-[#27272A] px-3 pt-2.5 pb-safe shadow-[0_-8px_24px_rgba(0,0,0,0.5)]"
       >
         <div className="grid grid-cols-[1fr_1.35fr] gap-2.5 max-w-md mx-auto">
           <a
             href={TALLER_CONFIG.linkWaze}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-1.5 bg-[#111827] active:bg-[#1a2438] text-slate-100 font-semibold text-xs sm:text-sm py-3 px-2.5 rounded-xl border border-[#1F2937] whitespace-nowrap"
+            className="inline-flex items-center justify-center gap-1.5 bg-[#121215] active:bg-[#1C1C21] text-zinc-100 font-semibold text-xs sm:text-sm py-3 px-2.5 rounded-xl border border-[#27272A] whitespace-nowrap"
           >
             <Navigation className="w-4 h-4 text-[#2563EB] shrink-0" aria-hidden="true" />
             Cómo llegar
@@ -789,7 +789,7 @@ export default function App() {
               e.preventDefault();
               irAlCotizador();
             }}
-            className="inline-flex items-center justify-center gap-1.5 bg-[#2563EB] active:bg-blue-700 text-white font-semibold text-xs sm:text-sm py-3 px-2.5 rounded-xl shadow-md shadow-blue-950/50 whitespace-nowrap"
+            className="inline-flex items-center justify-center gap-1.5 bg-[#16A34A] hover:bg-[#15803D] active:bg-[#166534] text-white font-semibold text-xs sm:text-sm py-3 px-2.5 rounded-xl shadow-md shadow-black/50 whitespace-nowrap"
           >
             <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
             Cotizar por WhatsApp

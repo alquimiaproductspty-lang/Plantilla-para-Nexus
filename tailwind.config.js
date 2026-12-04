@@ -8,10 +8,11 @@ export default {
       },
       colors: {
         workshop: {
-          bg: '#0B0F19',
-          surface: '#111827',
-          border: '#1F2937',
+          bg: '#09090B',
+          surface: '#121215',
+          border: '#27272A',
           accent: '#2563EB',
+          whatsapp: '#16A34A',
           amber: '#F59E0B',
         },
       },
