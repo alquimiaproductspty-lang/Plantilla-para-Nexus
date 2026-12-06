@@ -9,59 +9,59 @@
   "horario": "Lun–Sáb: 8:00 AM – 6:00 PM • Dom: 9:00 AM – 4:00 PM",
   "linkWaze": "https://waze.com/ul?q=Arraijan%20Cabecera%20Sector%209%20Arraijan%20Panama",
   "linkGoogleMaps": "https://www.google.com/maps/search/?api=1&query=Servicios+Camilo+Arraijan+Cabecera+Sector+9+Panama",
-  "heroImage": "",
+  "heroImage": "/heroes/taller-4x4.webp",
   "metodosPago": ["Yappy", "ACH", "Tarjeta", "Efectivo"],
   "serviciosCotizador": [
-    "Mecánica General",
-    "Diagnóstico Computarizado",
-    "Reconstrucción de Motores",
-    "Mantenimiento Preventivo / Cambio de Aceite",
-    "Frenos",
-    "Suspensión y Tren Delantero",
+    "Mecánica especializada 4x4 y pickups pesados",
+    "Suspensión reforzada, tren delantero y diferenciales",
+    "Reconstrucción y ajuste de motores",
+    "Diagnóstico computarizado y mantenimiento multimarca",
+    "Frenos para 4x4 y Carga Pesada",
+    "Transmisión, Transfer 4x4 y Clutch",
     "Otro"
   ],
   "especialidades": [
     {
-      "id": "taller-multimarca",
-      "titulo": "Taller Multimarca",
-      "descripcion": "Atención técnica especializada para vehículos japoneses, coreanos y americanos.",
-      "servicioCotizador": "Mecánica General",
+      "id": "mecanica-4x4-pickups",
+      "titulo": "Mecánica especializada 4x4 y pickups pesados",
+      "descripcion": "Mantenimiento y reparación técnica para pickups, SUV 4x4 y vehículos de trabajo pesado en Arraiján Cabecera.",
+      "servicioCotizador": "Mecánica especializada 4x4 y pickups pesados",
       "icono": "mantenimiento"
     },
     {
-      "id": "mecanica-general",
-      "titulo": "Mecánica General",
-      "descripcion": "Soluciones mecánicas confiables con diagnóstico honesto y seguimiento claro.",
-      "servicioCotizador": "Mecánica General",
-      "icono": "mantenimiento"
-    },
-    {
-      "id": "diagnostico",
-      "titulo": "Diagnóstico Automotriz",
-      "descripcion": "Escaneo computarizado e inspección mecánica para ubicar la causa real de la falla.",
-      "servicioCotizador": "Diagnóstico Computarizado",
-      "icono": "escaneo"
+      "id": "suspension-diferenciales",
+      "titulo": "Suspensión reforzada, tren delantero y diferenciales",
+      "descripcion": "Amortiguadores de carga, ballestas, rótulas, bujes y servicio completo de diferenciales 4x4.",
+      "servicioCotizador": "Suspensión reforzada, tren delantero y diferenciales",
+      "icono": "suspension"
     },
     {
       "id": "reconstruccion-motores",
-      "titulo": "Reconstrucción de Motores",
-      "descripcion": "Desarme técnico, rectificación, ajuste y armado completo de motores con garantía.",
-      "servicioCotizador": "Reconstrucción de Motores",
+      "titulo": "Reconstrucción y ajuste de motores",
+      "descripcion": "Desarme técnico, rectificación, ajuste y armado completo de motores diésel y gasolina con garantía.",
+      "servicioCotizador": "Reconstrucción y ajuste de motores",
       "icono": "transmision"
     },
     {
-      "id": "mantenimiento-preventivo",
-      "titulo": "Mantenimiento Preventivo",
-      "descripcion": "Cambio de aceite, filtros, correas y revisión general para evitar averías costosas.",
-      "servicioCotizador": "Mantenimiento Preventivo / Cambio de Aceite",
+      "id": "diagnostico-multimarca",
+      "titulo": "Diagnóstico computarizado y mantenimiento multimarca",
+      "descripcion": "Escaneo electrónico preciso y mantenimiento preventivo para marcas japonesas, coreanas y americanas.",
+      "servicioCotizador": "Diagnóstico computarizado y mantenimiento multimarca",
+      "icono": "escaneo"
+    },
+    {
+      "id": "frenos-trabajo-pesado",
+      "titulo": "Frenos para 4x4 y Carga Pesada",
+      "descripcion": "Pastillas de alto desempeño, discos, zapatas y revisión hidráulica para frenado firme con carga.",
+      "servicioCotizador": "Frenos para 4x4 y Carga Pesada",
       "icono": "frenos"
     },
     {
-      "id": "frenos-suspension",
-      "titulo": "Frenos y Suspensión",
-      "descripcion": "Mantenimiento de sistema de frenos, amortiguadores y tren delantero para conducción segura.",
-      "servicioCotizador": "Suspensión y Tren Delantero",
-      "icono": "suspension"
+      "id": "transmision-transfer-4x4",
+      "titulo": "Transmisión, Transfer 4x4 y Clutch",
+      "descripcion": "Servicio de cajas de transferencia 4x4, cambio de kit de embrague y mantenimiento de transmisión.",
+      "servicioCotizador": "Transmisión, Transfer 4x4 y Clutch",
+      "icono": "transmision"
     }
   ],
   "resenasReales": []
