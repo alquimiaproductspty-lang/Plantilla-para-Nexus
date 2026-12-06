@@ -9,7 +9,7 @@
   "horario": "Lun–Sáb: 9:00 AM – 6:00 PM",
   "linkWaze": "https://waze.com/ul?q=Calle%20V%20El%20Harino%20La%20Chorrera%20Panama",
   "linkGoogleMaps": "https://www.google.com/maps/search/?api=1&query=Taller+Tune-Up+Calle+V+El+Harino+La+Chorrera+Panama",
-  "heroImageUrl": "",
+  "heroImage": "",
   "metodosPago": ["Yappy", "ACH", "Tarjeta", "Efectivo"],
   "serviciosCotizador": [
     "Mantenimiento Preventivo / Cambio de Aceite",

@@ -40,8 +40,25 @@ const CLIENTES = Object.entries(modulosClientes).reduce((acc, [ruta, modulo]) =>
   return acc;
 }, {});
 
-const FALLBACK_HERO_IMAGE =
-  'https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=1920&q=80';
+const DEFAULT_HERO_IMAGE = '/heroes/mecanica-general.webp';
+
+const PILARES_HERO_FLOTANTE = [
+  {
+    titulo: 'Diagnóstico claro antes de reparar',
+    detalle: 'Presupuesto aprobado antes de intervenir tu auto.',
+    Icono: FileCheck2,
+  },
+  {
+    titulo: 'Garantía por escrito en mano de obra',
+    detalle: 'Respaldo real en cada reparación y mantenimiento.',
+    Icono: ShieldCheck,
+  },
+  {
+    titulo: 'Atención directa por WhatsApp',
+    detalle: 'Pre-cotiza y agenda tu cita en segundos.',
+    Icono: MessageCircle,
+  },
+];
 
 const METODOS_PAGO_DEFAULT = ['Yappy', 'ACH', 'Tarjeta', 'Efectivo'];
 
@@ -146,31 +163,28 @@ export default function App() {
 
   const resenas = Array.isArray(TALLER_CONFIG.resenasReales) ? TALLER_CONFIG.resenasReales : [];
 
+  const resolverHeroImage = (config) =>
+    config.heroImage?.trim() || config.heroImageUrl?.trim() || DEFAULT_HERO_IMAGE;
+
   const [servicio, setServicio] = useState(() => opcionesServicios[0]);
   const [vehiculo, setVehiculo] = useState('');
   const [anio, setAnio] = useState('');
   const [detalle, setDetalle] = useState('');
   const [errores, setErrores] = useState({});
   const [ultimoEnlaceWa, setUltimoEnlaceWa] = useState('');
-  const [heroImgSrc, setHeroImgSrc] = useState(
-    () => TALLER_CONFIG.heroImageUrl?.trim() || FALLBACK_HERO_IMAGE
-  );
-  const [heroImgFallida, setHeroImgFallida] = useState(false);
+  const [heroImage, setHeroImage] = useState(() => resolverHeroImage(TALLER_CONFIG));
 
   const vehiculoInputRef = useRef(null);
 
   useEffect(() => {
     document.title = `${TALLER_CONFIG.nombre} | ${TALLER_CONFIG.ciudadZona}`;
     setServicio(opcionesServicios[0]);
-    setHeroImgSrc(TALLER_CONFIG.heroImageUrl?.trim() || FALLBACK_HERO_IMAGE);
-    setHeroImgFallida(false);
+    setHeroImage(resolverHeroImage(TALLER_CONFIG));
   }, [TALLER_CONFIG, opcionesServicios]);
 
   const handleHeroImgError = () => {
-    if (heroImgSrc !== FALLBACK_HERO_IMAGE) {
-      setHeroImgSrc(FALLBACK_HERO_IMAGE);
-    } else {
-      setHeroImgFallida(true);
+    if (heroImage !== DEFAULT_HERO_IMAGE) {
+      setHeroImage(DEFAULT_HERO_IMAGE);
     }
   };
 
@@ -294,59 +308,37 @@ export default function App() {
 
       <main className="flex-1">
         {/* ===================================================================
-            2. HERO EDITORIAL CON KEN BURNS + GRID 5% + RESPLANDOR AMBIENTAL
+            2. HERO AUTOMOTRIZ DE ALTO CONTRASTE + KEN BURNS
         =================================================================== */}
         <section
           id="inicio"
-          className="group/hero relative overflow-hidden border-b border-[#27272A] bg-[#09090B]"
+          className="relative overflow-hidden bg-[#09090B] min-h-[540px] sm:min-h-[580px] lg:min-h-[640px] flex items-center"
         >
-          {/* Capa 1: Imagen real de alta resolución con animación lenta Ken Burns */}
-          {!heroImgFallida && (
-            <div
-              className="pointer-events-none absolute inset-0 overflow-hidden"
-              aria-hidden="true"
-            >
-              <div className="w-full h-full transition-transform duration-700 ease-out group-hover/hero:scale-[1.03]">
-                <img
-                  src={heroImgSrc}
-                  alt=""
-                  loading="eager"
-                  decoding="async"
-                  onError={handleHeroImgError}
-                  className="w-full h-full object-cover object-center opacity-40 animate-ken-burns"
-                />
-              </div>
-            </div>
-          )}
-
-          {/* Capa 2: Degradados oscuros en #09090B para legibilidad impecable */}
-          <div
-            className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#09090B]/90 via-[#09090B]/78 to-[#09090B]"
-            aria-hidden="true"
+          {/* Imagen de fondo con enfoque preciso y Ken Burns suave */}
+          <img
+            src={heroImage}
+            alt=""
+            loading="eager"
+            decoding="async"
+            onError={handleHeroImgError}
+            className="absolute inset-0 w-full h-full object-cover object-[72%_center] md:object-center z-0 animate-ken-burns"
           />
+
+          {/* Degradado direccional móvil (oscuro abajo -> foto visible arriba) */}
           <div
-            className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#09090B]/95 via-[#09090B]/70 to-[#09090B]/40"
+            className="pointer-events-none absolute inset-0 z-10 md:hidden bg-gradient-to-t from-[#09090B] via-[#09090B]/75 to-[#09090B]/25"
             aria-hidden="true"
           />
 
-          {/* Capa 3: Cuadrícula geométrica al 5% de opacidad */}
+          {/* Degradado direccional escritorio (oscuro a la izquierda -> foto nítida a la derecha) */}
           <div
-            className="pointer-events-none absolute inset-0 hero-grid-subtle"
+            className="pointer-events-none absolute inset-0 z-10 hidden md:block bg-gradient-to-r from-[#09090B] via-[#09090B]/70 to-transparent"
             aria-hidden="true"
           />
 
-          {/* Capa 4: Resplandor ambiental técnico muy discreto con desplazamiento lento */}
-          <div
-            className="pointer-events-none absolute -top-28 left-1/4 w-[28rem] sm:w-[40rem] h-[22rem] sm:h-[28rem] rounded-full blur-3xl animate-ambient-drift"
-            style={{
-              background:
-                'radial-gradient(circle, rgba(37, 99, 235, 0.14) 0%, rgba(37, 99, 235, 0.03) 48%, transparent 72%)',
-            }}
-            aria-hidden="true"
-          />
-
-          <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-11 sm:py-16 lg:py-24">
-            <div className="max-w-3xl">
+          {/* Contenido del Hero en z-20 */}
+          <div className="relative z-20 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-20 sm:pt-16 sm:pb-24 lg:pt-20 lg:pb-28">
+            <div className="max-w-2xl">
               {/* Badge superior con estrellas de Google Maps */}
               <div className="inline-flex items-center gap-2 max-w-full rounded-full bg-[#121215]/90 backdrop-blur-sm border border-[#27272A] px-3.5 py-1.5 mb-5 sm:mb-6 shadow-sm">
                 <Star
@@ -368,7 +360,7 @@ export default function App() {
               </h1>
 
               {/* Subtítulo directo sin texto de relleno */}
-              <p className="mt-4 sm:mt-5 text-base sm:text-lg lg:text-[1.15rem] text-zinc-300 leading-relaxed max-w-2xl">
+              <p className="mt-4 sm:mt-5 text-base sm:text-lg lg:text-[1.15rem] text-zinc-200 leading-relaxed max-w-xl">
                 Presupuesto claro antes de desarmar tu vehículo. Mecánica confiable, repuestos de
                 calidad y entrega puntual para que vuelvas a rodar con seguridad.
               </p>
@@ -381,7 +373,7 @@ export default function App() {
                     e.preventDefault();
                     irAlCotizador();
                   }}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-[#16A34A] hover:bg-[#15803D] active:bg-[#166534] active:scale-[0.98] text-white font-semibold text-base px-6 py-3.5 rounded-xl transition-all duration-150 shadow-lg shadow-black/45"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-[#16A34A] hover:bg-[#15803D] active:bg-[#166534] active:scale-[0.98] text-white font-semibold text-base px-6 py-3.5 rounded-xl transition-all duration-150 shadow-lg shadow-black/50"
                 >
                   <MessageCircle className="w-5 h-5 shrink-0" aria-hidden="true" />
                   Pre-cotizar por WhatsApp
@@ -397,25 +389,37 @@ export default function App() {
                   Cómo llegar (Waze)
                 </a>
               </div>
-
-              {/* Franja sobria de especificaciones del taller */}
-              <div className="mt-8 pt-6 border-t border-[#27272A]/80 flex flex-wrap gap-x-6 gap-y-2.5 text-xs sm:text-sm text-zinc-300">
-                <span className="inline-flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4 text-[#2563EB] shrink-0" aria-hidden="true" />
-                  Presupuesto previo sin compromiso
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <Clock className="w-4 h-4 text-[#2563EB] shrink-0" aria-hidden="true" />
-                  {TALLER_CONFIG.horario}
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <ShieldCheck className="w-4 h-4 text-[#2563EB] shrink-0" aria-hidden="true" />
-                  Garantía real en mano de obra
-                </span>
-              </div>
             </div>
           </div>
         </section>
+
+        {/* Bloque flotante de confianza en el borde inferior del Hero */}
+        <div className="-mt-10 relative z-30 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="bg-[#121215] border border-[#27272A] rounded-2xl p-4 sm:p-6 shadow-2xl shadow-black/60 transition-all duration-200 hover:-translate-y-0.5">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-0 md:divide-x md:divide-[#27272A]">
+              {PILARES_HERO_FLOTANTE.map(({ titulo, detalle, Icono }, idx) => (
+                <div
+                  key={titulo}
+                  className={`flex items-start gap-3.5 ${
+                    idx > 0 ? 'pt-4 border-t border-[#27272A] md:pt-0 md:border-t-0 md:pl-6' : ''
+                  } ${idx < PILARES_HERO_FLOTANTE.length - 1 ? 'md:pr-6' : ''}`}
+                >
+                  <span className="w-10 h-10 rounded-xl bg-[#09090B] border border-[#27272A] flex items-center justify-center text-[#2563EB] shrink-0">
+                    <Icono className="w-5 h-5" aria-hidden="true" />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="text-sm sm:text-[15px] font-bold text-white leading-snug">
+                      {titulo}
+                    </p>
+                    <p className="mt-0.5 text-xs sm:text-sm text-zinc-400 leading-snug">
+                      {detalle}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
 
         {/* ===================================================================
             3. PRE-COTIZADOR INTELIGENTE A WHATSAPP (#cotizador)

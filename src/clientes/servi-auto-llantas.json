@@ -9,7 +9,7 @@
   "horario": "Lun–Sáb: 8:00 AM – 5:00 PM",
   "linkWaze": "https://waze.com/ul?q=Taller%20Expo%20Llantas%20Vista%20Alegre%20Arraijan%20Panama",
   "linkGoogleMaps": "https://www.google.com/maps/search/?api=1&query=SERVI+AUTO+Y+LLANTAS+Taller+Expo+Llantas+Vista+Alegre+Arraijan+Panama",
-  "heroImageUrl": "",
+  "heroImage": "",
   "metodosPago": ["Yappy", "ACH", "Tarjeta", "Efectivo"],
   "serviciosCotizador": [
     "Mantenimiento Preventivo / Cambio de Aceite",

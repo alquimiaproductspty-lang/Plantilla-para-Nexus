@@ -9,7 +9,7 @@
   "horario": "Lun–Vie: 8:00 AM – 5:00 PM • Sáb: 8:00 AM – 3:00 PM",
   "linkWaze": "https://waze.com/ul?q=Auto%20Aire%20Benito%2045%20Sur%20380-7%20La%20Chorrera%20Panama",
   "linkGoogleMaps": "https://www.google.com/maps/search/?api=1&query=Auto+Aire+Benito+45+Sur+380-7+La+Chorrera+Panama",
-  "heroImageUrl": "",
+  "heroImage": "",
   "metodosPago": ["Yappy", "ACH", "Tarjeta", "Efectivo"],
   "serviciosCotizador": [
     "Aire Acondicionado Automotriz",

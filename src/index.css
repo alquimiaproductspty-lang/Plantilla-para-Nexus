@@ -17,48 +17,20 @@
 }
 
 /* ============================================================================
-   HERO PURE-CSS MOTION: KEN BURNS + 5% GEOMETRIC GRID + AMBIENT DRIFT
+   HERO KEN BURNS: SLOW SMOOTH ZOOM (scale 1 -> 1.05, 20s alternate)
 ============================================================================ */
 @keyframes kenBurns {
   0% {
-    transform: scale(1) translate3d(0, 0, 0);
+    transform: scale(1);
   }
   100% {
-    transform: scale(1.06) translate3d(-1%, -0.8%, 0);
-  }
-}
-
-@keyframes ambientDrift {
-  0% {
-    transform: translate3d(-6%, -4%, 0) scale(1);
-    opacity: 0.65;
-  }
-  50% {
-    transform: translate3d(8%, 3%, 0) scale(1.08);
-    opacity: 0.9;
-  }
-  100% {
-    transform: translate3d(-2%, 6%, 0) scale(0.98);
-    opacity: 0.7;
+    transform: scale(1.05);
   }
 }
 
 .animate-ken-burns {
   animation: kenBurns 20s ease-in-out infinite alternate;
   will-change: transform;
-}
-
-.animate-ambient-drift {
-  animation: ambientDrift 22s ease-in-out infinite alternate;
-  will-change: transform, opacity;
-}
-
-/* Subtle 5% opacity geometric grid for editorial technical precision */
-.hero-grid-subtle {
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-  background-size: 48px 48px;
 }
 
 /* Editorial navigation link with animated underline */
@@ -90,8 +62,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-ken-burns,
-  .animate-ambient-drift {
+  .animate-ken-burns {
     animation: none;
   }
 }

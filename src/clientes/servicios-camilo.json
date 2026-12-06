@@ -9,7 +9,7 @@
   "horario": "Lun–Sáb: 8:00 AM – 6:00 PM • Dom: 9:00 AM – 4:00 PM",
   "linkWaze": "https://waze.com/ul?q=Arraijan%20Cabecera%20Sector%209%20Arraijan%20Panama",
   "linkGoogleMaps": "https://www.google.com/maps/search/?api=1&query=Servicios+Camilo+Arraijan+Cabecera+Sector+9+Panama",
-  "heroImageUrl": "",
+  "heroImage": "",
   "metodosPago": ["Yappy", "ACH", "Tarjeta", "Efectivo"],
   "serviciosCotizador": [
     "Mecánica General",

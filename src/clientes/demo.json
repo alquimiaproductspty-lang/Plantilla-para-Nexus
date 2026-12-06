@@ -9,7 +9,7 @@
   "horario": "Lun–Sáb: 8:00 AM – 5:30 PM",
   "linkWaze": "https://waze.com/ul?q=Via%20Espana%20Ciudad%20de%20Panama",
   "linkGoogleMaps": "https://maps.google.com/?q=Via+Espana,+Ciudad+de+Panama",
-  "heroImageUrl": "https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=1920&q=80",
+  "heroImage": "",
   "metodosPago": ["Yappy", "ACH", "Tarjeta", "Efectivo"],
   "serviciosCotizador": [
     "Mantenimiento Preventivo / Cambio de Aceite",
