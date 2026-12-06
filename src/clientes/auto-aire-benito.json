@@ -1,0 +1,67 @@
+{
+  "nombre": "Auto Aire Benito",
+  "ciudadZona": "La Chorrera, Panamá Oeste",
+  "direccionDetalle": "45 Sur 380-7, La Chorrera",
+  "whatsappNumero": "50766614766",
+  "telefonoDisplay": "+507 6661-4766",
+  "ratingGoogle": "4.5",
+  "cantidadResenas": "21",
+  "horario": "Lun–Vie: 8:00 AM – 5:00 PM • Sáb: 8:00 AM – 3:00 PM",
+  "linkWaze": "https://waze.com/ul?q=Auto%20Aire%20Benito%2045%20Sur%20380-7%20La%20Chorrera%20Panama",
+  "linkGoogleMaps": "https://www.google.com/maps/search/?api=1&query=Auto+Aire+Benito+45+Sur+380-7+La+Chorrera+Panama",
+  "heroImageUrl": "",
+  "metodosPago": ["Yappy", "ACH", "Tarjeta", "Efectivo"],
+  "serviciosCotizador": [
+    "Aire Acondicionado Automotriz",
+    "Recarga de Gas Refrigerante",
+    "Reparación de Fugas de A/C",
+    "Compresores de A/C",
+    "Mantenimiento de A/C",
+    "Otro"
+  ],
+  "especialidades": [
+    {
+      "id": "aire-automotriz",
+      "titulo": "Aire Acondicionado Automotriz",
+      "descripcion": "Diagnóstico técnico completo para restaurar el enfriamiento óptimo de tu cabina.",
+      "servicioCotizador": "Aire Acondicionado Automotriz",
+      "icono": "aire"
+    },
+    {
+      "id": "recarga-gas",
+      "titulo": "Recarga de Gas Refrigerante",
+      "descripcion": "Vacío del sistema y carga medida de gas refrigerante con verificación de presiones.",
+      "servicioCotizador": "Recarga de Gas Refrigerante",
+      "icono": "aire"
+    },
+    {
+      "id": "reparacion-fugas",
+      "titulo": "Reparación de Fugas",
+      "descripcion": "Detección precisa de fugas en mangueras, sellos, condensador y evaporador.",
+      "servicioCotizador": "Reparación de Fugas de A/C",
+      "icono": "escaneo"
+    },
+    {
+      "id": "compresores",
+      "titulo": "Compresores de A/C",
+      "descripcion": "Evaluación, reparación y reemplazo de compresores, clutch y válvulas de control.",
+      "servicioCotizador": "Compresores de A/C",
+      "icono": "transmision"
+    },
+    {
+      "id": "mantenimiento-ac",
+      "titulo": "Mantenimiento de A/C",
+      "descripcion": "Limpieza del sistema, cambio de filtro de cabina y mantenimiento preventivo anual.",
+      "servicioCotizador": "Mantenimiento de A/C",
+      "icono": "mantenimiento"
+    },
+    {
+      "id": "evaporador-condensador",
+      "titulo": "Evaporador y Condensador",
+      "descripcion": "Servicio y sustitución de evaporadores, condensadores y abanicos auxiliares.",
+      "servicioCotizador": "Aire Acondicionado Automotriz",
+      "icono": "suspension"
+    }
+  ],
+  "resenasReales": []
+}

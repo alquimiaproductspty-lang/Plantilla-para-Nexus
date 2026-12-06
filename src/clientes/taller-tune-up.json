@@ -1,0 +1,68 @@
+{
+  "nombre": "Taller Tune-Up",
+  "ciudadZona": "El Harino, La Chorrera",
+  "direccionDetalle": "Calle V El Harino, La Chorrera",
+  "whatsappNumero": "50762345461",
+  "telefonoDisplay": "+507 6234-5461",
+  "ratingGoogle": "5.0",
+  "cantidadResenas": "33",
+  "horario": "Lun–Sáb: 9:00 AM – 6:00 PM",
+  "linkWaze": "https://waze.com/ul?q=Calle%20V%20El%20Harino%20La%20Chorrera%20Panama",
+  "linkGoogleMaps": "https://www.google.com/maps/search/?api=1&query=Taller+Tune-Up+Calle+V+El+Harino+La+Chorrera+Panama",
+  "heroImageUrl": "",
+  "metodosPago": ["Yappy", "ACH", "Tarjeta", "Efectivo"],
+  "serviciosCotizador": [
+    "Mantenimiento Preventivo / Cambio de Aceite",
+    "Afinamiento (Tune-Up)",
+    "Escaneo Computarizado",
+    "Mecánica General",
+    "Frenos",
+    "Suspensión y Tren Delantero",
+    "Otro"
+  ],
+  "especialidades": [
+    {
+      "id": "mantenimiento",
+      "titulo": "Mantenimiento Preventivo",
+      "descripcion": "Servicios periódicos por kilometraje con cambio de aceite, filtros y chequeo general.",
+      "servicioCotizador": "Mantenimiento Preventivo / Cambio de Aceite",
+      "icono": "mantenimiento"
+    },
+    {
+      "id": "afinamiento",
+      "titulo": "Afinamiento (Tune-Up)",
+      "descripcion": "Cambio de bujías, limpieza de inyectores y cuerpo de aceleración para óptimo rendimiento.",
+      "servicioCotizador": "Afinamiento (Tune-Up)",
+      "icono": "transmision"
+    },
+    {
+      "id": "diagnostico",
+      "titulo": "Diagnóstico Computarizado",
+      "descripcion": "Escaneo electrónico de códigos de falla, sensores y luz de Check Engine con precisión.",
+      "servicioCotizador": "Escaneo Computarizado",
+      "icono": "escaneo"
+    },
+    {
+      "id": "mecanica-general",
+      "titulo": "Mecánica General",
+      "descripcion": "Reparaciones mecánicas correctivas con presupuesto claro antes de intervenir el vehículo.",
+      "servicioCotizador": "Mecánica General",
+      "icono": "mantenimiento"
+    },
+    {
+      "id": "frenos",
+      "titulo": "Frenos",
+      "descripcion": "Mantenimiento de pastillas, discos y líquido de frenos para una detención segura.",
+      "servicioCotizador": "Frenos",
+      "icono": "frenos"
+    },
+    {
+      "id": "suspension",
+      "titulo": "Suspensión y Tren Delantero",
+      "descripcion": "Revisión y cambio de amortiguadores, rótulas y terminales para manejo suave y seguro.",
+      "servicioCotizador": "Suspensión y Tren Delantero",
+      "icono": "suspension"
+    }
+  ],
+  "resenasReales": []
+}

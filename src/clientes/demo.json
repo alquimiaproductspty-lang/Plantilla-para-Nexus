@@ -1,0 +1,84 @@
+{
+  "nombre": "Taller Mecánico Especializado",
+  "ciudadZona": "Vía España, Ciudad de Panamá",
+  "direccionDetalle": "Vía España, diagonal a la estación del Metro, Local 4B",
+  "whatsappNumero": "50760000000",
+  "telefonoDisplay": "+507 6000-0000",
+  "ratingGoogle": "4.8",
+  "cantidadResenas": "64",
+  "horario": "Lun–Sáb: 8:00 AM – 5:30 PM",
+  "linkWaze": "https://waze.com/ul?q=Via%20Espana%20Ciudad%20de%20Panama",
+  "linkGoogleMaps": "https://maps.google.com/?q=Via+Espana,+Ciudad+de+Panama",
+  "heroImageUrl": "https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=1920&q=80",
+  "metodosPago": ["Yappy", "ACH", "Tarjeta", "Efectivo"],
+  "serviciosCotizador": [
+    "Mantenimiento Preventivo / Cambio de Aceite",
+    "Frenos",
+    "Escaneo Computarizado",
+    "Aire Acondicionado Automotriz",
+    "Transmisión",
+    "Suspensión y Tren Delantero",
+    "Otro"
+  ],
+  "especialidades": [
+    {
+      "id": "frenos",
+      "titulo": "Frenos",
+      "descripcion": "Cambio de pastillas, rectificación de discos, purga de líquido y revisión del sistema ABS.",
+      "servicioCotizador": "Frenos",
+      "icono": "frenos"
+    },
+    {
+      "id": "escaneo",
+      "titulo": "Escaneo Computarizado",
+      "descripcion": "Diagnóstico OBD-II avanzado para lectura de códigos, sensores y luz de Check Engine.",
+      "servicioCotizador": "Escaneo Computarizado",
+      "icono": "escaneo"
+    },
+    {
+      "id": "aire",
+      "titulo": "Aire Acondicionado",
+      "descripcion": "Detección de fugas, recarga de gas refrigerante, compresores y cambio de filtro de cabina.",
+      "servicioCotizador": "Aire Acondicionado Automotriz",
+      "icono": "aire"
+    },
+    {
+      "id": "mantenimiento",
+      "titulo": "Mantenimiento Preventivo",
+      "descripcion": "Cambio de aceite sintético, filtros, bujías e inspección técnica de puntos críticos.",
+      "servicioCotizador": "Mantenimiento Preventivo / Cambio de Aceite",
+      "icono": "mantenimiento"
+    },
+    {
+      "id": "suspension",
+      "titulo": "Suspensión y Tren Delantero",
+      "descripcion": "Amortiguadores, rótulas, terminales y bujes para eliminar golpes, ruidos y vibraciones.",
+      "servicioCotizador": "Suspensión y Tren Delantero",
+      "icono": "suspension"
+    },
+    {
+      "id": "transmision",
+      "titulo": "Transmisión",
+      "descripcion": "Mantenimiento de cajas automáticas y manuales, cambio de fluido y diagnóstico de fallas.",
+      "servicioCotizador": "Transmisión",
+      "icono": "transmision"
+    }
+  ],
+  "resenasReales": [
+    {
+      "autor": "Carlos Mendoza",
+      "estrellas": 5,
+      "texto": "Llevé mi Toyota Hilux por un ruido en los frenos y me pasaron la cotización exacta antes de desarmar. Entregaron el mismo día y sin cargos sorpresa."
+    },
+    {
+      "autor": "Andrea Castillo",
+      "estrellas": 5,
+      "texto": "Excelente diagnóstico con el aire acondicionado de mi Hyundai Tucson. Explican todo claro, aceptan Yappy y el carro quedó enfriando al 100%."
+    },
+    {
+      "autor": "Roberto De León",
+      "estrellas": 5,
+      "texto": "Taller limpio, serio y puntual. Cotizamos el mantenimiento de mi Kia Picanto por WhatsApp y en pocas horas ya estaba listo y con garantía."
+    }
+  ]
+}

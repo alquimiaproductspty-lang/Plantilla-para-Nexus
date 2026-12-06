@@ -21,23 +21,31 @@ import {
   ExternalLink,
   AlertCircle,
 } from 'lucide-react';
-import { TALLERES } from './data/talleres';
+
+/**
+ * ============================================================================
+ * CARGADOR AUTOMÁTICO DE CLIENTES (src/clientes/*.json)
+ * Agrega cualquier archivo .json en src/clientes/ y consúltalo vía ?taller=slug
+ * o fíjalo en la raíz "/" mediante la variable de entorno VITE_CLIENTE_FIJO.
+ * ============================================================================
+ */
+const modulosClientes = import.meta.glob('./clientes/*.json', { eager: true });
+
+const CLIENTES = Object.entries(modulosClientes).reduce((acc, [ruta, modulo]) => {
+  const match = ruta.match(/\/([^/]+)\.json$/i);
+  if (match) {
+    const slug = match[1].toLowerCase();
+    acc[slug] = modulo.default || modulo;
+  }
+  return acc;
+}, {});
+
+const FALLBACK_HERO_IMAGE =
+  'https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=1920&q=80';
 
 const METODOS_PAGO_DEFAULT = ['Yappy', 'ACH', 'Tarjeta', 'Efectivo'];
 
-function obtenerTallerDesdeUrl() {
-  if (typeof window === 'undefined') {
-    return TALLERES.demo;
-  }
-  const slugParam = new URLSearchParams(window.location.search).get('taller');
-  const slugNormalizado = slugParam ? slugParam.trim().toLowerCase() : '';
-  if (slugNormalizado && Object.prototype.hasOwnProperty.call(TALLERES, slugNormalizado)) {
-    return TALLERES[slugNormalizado];
-  }
-  return TALLERES.demo;
-}
-
-const SERVICIOS_COTIZADOR = [
+const SERVICIOS_COTIZADOR_DEFAULT = [
   'Mantenimiento Preventivo / Cambio de Aceite',
   'Frenos',
   'Escaneo Computarizado',
@@ -45,6 +53,13 @@ const SERVICIOS_COTIZADOR = [
   'Transmisión',
   'Suspensión y Tren Delantero',
   'Otro',
+];
+
+const NAV_LINKS = [
+  { href: '#cotizador', label: 'Cotizador' },
+  { href: '#servicios', label: 'Servicios' },
+  { href: '#garantia', label: 'Garantía' },
+  { href: '#ubicacion', label: 'Ubicación' },
 ];
 
 const PILARES_CONFIANZA = [
@@ -77,6 +92,29 @@ const ICONOS_ESPECIALIDAD = {
   transmision: Cog,
 };
 
+function obtenerTallerActivo() {
+  const clienteFijo = (import.meta.env.VITE_CLIENTE_FIJO || '').trim().toLowerCase();
+  const respaldo =
+    (clienteFijo && Object.prototype.hasOwnProperty.call(CLIENTES, clienteFijo)
+      ? CLIENTES[clienteFijo]
+      : null) ||
+    CLIENTES.demo ||
+    Object.values(CLIENTES)[0];
+
+  if (typeof window === 'undefined') {
+    return respaldo;
+  }
+
+  const slugParam = new URLSearchParams(window.location.search).get('taller');
+  const slugNormalizado = slugParam ? slugParam.trim().toLowerCase() : '';
+
+  if (slugNormalizado && Object.prototype.hasOwnProperty.call(CLIENTES, slugNormalizado)) {
+    return CLIENTES[slugNormalizado];
+  }
+
+  return respaldo;
+}
+
 function Estrellas({ cantidad = 5, size = 14 }) {
   return (
     <span className="inline-flex items-center gap-0.5" aria-label={`${cantidad} de 5 estrellas`}>
@@ -93,27 +131,48 @@ function Estrellas({ cantidad = 5, size = 14 }) {
 }
 
 export default function App() {
-  const TALLER_CONFIG = useMemo(() => obtenerTallerDesdeUrl(), []);
+  const TALLER_CONFIG = useMemo(() => obtenerTallerActivo(), []);
+
   const metodosPago = TALLER_CONFIG.metodosPago?.length
     ? TALLER_CONFIG.metodosPago
     : METODOS_PAGO_DEFAULT;
 
-  const [servicio, setServicio] = useState(SERVICIOS_COTIZADOR[0]);
+  const opcionesServicios = useMemo(() => {
+    if (TALLER_CONFIG.serviciosCotizador?.length) {
+      return TALLER_CONFIG.serviciosCotizador;
+    }
+    return SERVICIOS_COTIZADOR_DEFAULT;
+  }, [TALLER_CONFIG]);
+
+  const resenas = Array.isArray(TALLER_CONFIG.resenasReales) ? TALLER_CONFIG.resenasReales : [];
+
+  const [servicio, setServicio] = useState(() => opcionesServicios[0]);
   const [vehiculo, setVehiculo] = useState('');
   const [anio, setAnio] = useState('');
   const [detalle, setDetalle] = useState('');
   const [errores, setErrores] = useState({});
   const [ultimoEnlaceWa, setUltimoEnlaceWa] = useState('');
+  const [heroImgSrc, setHeroImgSrc] = useState(
+    () => TALLER_CONFIG.heroImageUrl?.trim() || FALLBACK_HERO_IMAGE
+  );
   const [heroImgFallida, setHeroImgFallida] = useState(false);
 
   const vehiculoInputRef = useRef(null);
 
   useEffect(() => {
     document.title = `${TALLER_CONFIG.nombre} | ${TALLER_CONFIG.ciudadZona}`;
+    setServicio(opcionesServicios[0]);
+    setHeroImgSrc(TALLER_CONFIG.heroImageUrl?.trim() || FALLBACK_HERO_IMAGE);
     setHeroImgFallida(false);
-  }, [TALLER_CONFIG]);
+  }, [TALLER_CONFIG, opcionesServicios]);
 
-  const mostrarHeroImage = Boolean(TALLER_CONFIG.heroImageUrl?.trim()) && !heroImgFallida;
+  const handleHeroImgError = () => {
+    if (heroImgSrc !== FALLBACK_HERO_IMAGE) {
+      setHeroImgSrc(FALLBACK_HERO_IMAGE);
+    } else {
+      setHeroImgFallida(true);
+    }
+  };
 
   const construirEnlaceWhatsApp = ({ servicioVal, vehiculoVal, anioVal, detalleVal }) => {
     const detalleTexto = detalleVal.trim() ? detalleVal.trim() : 'Ninguno adicional';
@@ -127,7 +186,7 @@ export default function App() {
   };
 
   const irAlCotizador = (servicioPreseleccionado) => {
-    if (servicioPreseleccionado && SERVICIOS_COTIZADOR.includes(servicioPreseleccionado)) {
+    if (servicioPreseleccionado && opcionesServicios.includes(servicioPreseleccionado)) {
       setServicio(servicioPreseleccionado);
     }
     const el = document.getElementById('cotizador');
@@ -173,10 +232,11 @@ export default function App() {
   return (
     <div className="min-h-screen bg-[#09090B] text-zinc-100 flex flex-col">
       {/* =====================================================================
-          1. HEADER STICKY MINIMALISTA
+          1. HEADER STICKY EDITORIAL
       ===================================================================== */}
-      <header className="sticky top-0 z-40 bg-[#09090B]/90 backdrop-blur-md border-b border-[#27272A]">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <header className="sticky top-0 z-40 bg-[#09090B]/85 backdrop-blur-xl border-b border-[#27272A]">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+          {/* Identidad + Badge discreto de calificación */}
           <a
             href="#inicio"
             className="flex items-center gap-2.5 min-w-0 group focus:outline-none"
@@ -184,126 +244,175 @@ export default function App() {
             <span className="w-9 h-9 rounded-lg bg-[#121215] border border-[#27272A] flex items-center justify-center shrink-0 group-hover:border-[#2563EB]/70 transition-colors">
               <Wrench className="w-4 h-4 text-[#2563EB]" aria-hidden="true" />
             </span>
-            <div className="min-w-0">
-              <span className="block font-bold text-sm sm:text-base text-white tracking-tight truncate">
+            <div className="min-w-0 flex items-center gap-2">
+              <span className="font-bold text-sm sm:text-base text-white tracking-tight truncate">
                 {TALLER_CONFIG.nombre}
               </span>
-              <span className="hidden sm:block text-xs text-zinc-400 truncate">
-                {TALLER_CONFIG.ciudadZona}
+              <span
+                className="inline-flex items-center gap-1 shrink-0 rounded-md bg-[#121215] border border-[#27272A] px-2 py-0.5 text-[11px] sm:text-xs font-semibold text-zinc-200"
+                title={`${TALLER_CONFIG.ratingGoogle} estrellas en Google (${TALLER_CONFIG.cantidadResenas} reseñas)`}
+              >
+                <Star
+                  className="w-3 h-3 fill-[#F59E0B] text-[#F59E0B] shrink-0"
+                  aria-hidden="true"
+                />
+                {TALLER_CONFIG.ratingGoogle}
               </span>
             </div>
           </a>
 
+          {/* Navegación editorial con subrayado animado */}
+          <nav
+            aria-label="Navegación principal"
+            className="hidden md:flex items-center gap-6 lg:gap-7"
+          >
+            {NAV_LINKS.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                className="nav-link-editorial text-sm font-medium text-zinc-300 hover:text-white transition-colors"
+              >
+                {link.label}
+              </a>
+            ))}
+          </nav>
+
+          {/* CTA compacto de WhatsApp */}
           <a
             href="#cotizador"
             onClick={(e) => {
               e.preventDefault();
               irAlCotizador();
             }}
-            className="shrink-0 inline-flex items-center justify-center gap-1.5 bg-[#2563EB] hover:bg-blue-500 active:bg-blue-700 text-white text-xs sm:text-sm font-semibold px-3.5 sm:px-4 py-2.5 rounded-lg transition-colors shadow-sm shadow-black/40"
+            className="shrink-0 inline-flex items-center justify-center gap-1.5 bg-[#16A34A] hover:bg-[#15803D] active:bg-[#166534] active:scale-[0.98] text-white text-xs sm:text-sm font-semibold px-3 sm:px-4 py-2 rounded-lg transition-all duration-150 shadow-sm shadow-black/40 whitespace-nowrap"
           >
-            Cotizar ahora
-            <ChevronRight className="w-4 h-4" aria-hidden="true" />
+            <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
+            <span>WhatsApp</span>
           </a>
         </div>
       </header>
 
       <main className="flex-1">
         {/* ===================================================================
-            2. HERO ORIENTADO A URGENCIA
+            2. HERO EDITORIAL CON KEN BURNS + GRID 5% + RESPLANDOR AMBIENTAL
         =================================================================== */}
         <section
           id="inicio"
-          className={`relative overflow-hidden border-b border-[#27272A] ${
-            mostrarHeroImage ? 'bg-[#09090B]' : 'bg-industrial-grid'
-          }`}
+          className="group/hero relative overflow-hidden border-b border-[#27272A] bg-[#09090B]"
         >
-          {/* Foto de fondo opcional oscurecida para máxima legibilidad */}
-          {mostrarHeroImage && (
-            <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-              <img
-                src={TALLER_CONFIG.heroImageUrl}
-                alt=""
-                onError={() => setHeroImgFallida(true)}
-                className="w-full h-full object-cover object-center opacity-45"
-              />
-              <div className="absolute inset-0 bg-gradient-to-b from-[#09090B]/85 via-[#09090B]/80 to-[#09090B]" />
-              <div className="absolute inset-0 bg-gradient-to-r from-[#09090B]/90 via-[#09090B]/60 to-transparent" />
+          {/* Capa 1: Imagen real de alta resolución con animación lenta Ken Burns */}
+          {!heroImgFallida && (
+            <div
+              className="pointer-events-none absolute inset-0 overflow-hidden"
+              aria-hidden="true"
+            >
+              <div className="w-full h-full transition-transform duration-700 ease-out group-hover/hero:scale-[1.03]">
+                <img
+                  src={heroImgSrc}
+                  alt=""
+                  loading="eager"
+                  decoding="async"
+                  onError={handleHeroImgError}
+                  className="w-full h-full object-cover object-center opacity-40 animate-ken-burns"
+                />
+              </div>
             </div>
           )}
 
-          {/* Sutil iluminación neutra superior */}
+          {/* Capa 2: Degradados oscuros en #09090B para legibilidad impecable */}
           <div
-            className="pointer-events-none absolute inset-x-0 -top-24 h-72 bg-gradient-to-b from-white/[0.03] via-transparent to-transparent blur-2xl"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#09090B]/90 via-[#09090B]/78 to-[#09090B]"
+            aria-hidden="true"
+          />
+          <div
+            className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#09090B]/95 via-[#09090B]/70 to-[#09090B]/40"
             aria-hidden="true"
           />
 
-          <div className="relative max-w-5xl mx-auto px-4 sm:px-6 pt-8 pb-10 sm:pt-14 sm:pb-16">
-            {/* Badge Google Maps */}
-            <div className="inline-flex items-center gap-2 max-w-full rounded-full bg-[#121215] border border-[#27272A] px-3.5 py-1.5 mb-5 shadow-sm">
-              <Star
-                className="w-3.5 h-3.5 fill-[#F59E0B] text-[#F59E0B] shrink-0"
-                aria-hidden="true"
-              />
-              <span className="text-xs sm:text-sm font-medium text-zinc-200 leading-tight">
-                <strong className="text-[#F59E0B] font-semibold">
-                  {TALLER_CONFIG.ratingGoogle}
-                </strong>{' '}
-                ({TALLER_CONFIG.cantidadResenas} reseñas en Google) •{' '}
-                <span className="text-zinc-300">{TALLER_CONFIG.ciudadZona}</span>
-              </span>
-            </div>
+          {/* Capa 3: Cuadrícula geométrica al 5% de opacidad */}
+          <div
+            className="pointer-events-none absolute inset-0 hero-grid-subtle"
+            aria-hidden="true"
+          />
 
-            {/* Titular directo */}
-            <h1 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight leading-[1.12] max-w-3xl">
-              Diagnóstico preciso y reparación garantizada sin sorpresas.
-            </h1>
+          {/* Capa 4: Resplandor ambiental técnico muy discreto con desplazamiento lento */}
+          <div
+            className="pointer-events-none absolute -top-28 left-1/4 w-[28rem] sm:w-[40rem] h-[22rem] sm:h-[28rem] rounded-full blur-3xl animate-ambient-drift"
+            style={{
+              background:
+                'radial-gradient(circle, rgba(37, 99, 235, 0.14) 0%, rgba(37, 99, 235, 0.03) 48%, transparent 72%)',
+            }}
+            aria-hidden="true"
+          />
 
-            {/* Subtítulo enfocado en transparencia y rapidez */}
-            <p className="mt-4 text-base sm:text-lg text-zinc-300 leading-relaxed max-w-2xl">
-              Te damos un presupuesto claro antes de desarmar tu vehículo. Mecánica confiable,
-              repuestos de calidad y atención rápida para que vuelvas a rodar con seguridad.
-            </p>
+          <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-11 sm:py-16 lg:py-24">
+            <div className="max-w-3xl">
+              {/* Badge superior con estrellas de Google Maps */}
+              <div className="inline-flex items-center gap-2 max-w-full rounded-full bg-[#121215]/90 backdrop-blur-sm border border-[#27272A] px-3.5 py-1.5 mb-5 sm:mb-6 shadow-sm">
+                <Star
+                  className="w-3.5 h-3.5 fill-[#F59E0B] text-[#F59E0B] shrink-0"
+                  aria-hidden="true"
+                />
+                <span className="text-xs sm:text-sm font-medium text-zinc-200 leading-tight">
+                  <strong className="text-[#F59E0B] font-semibold">
+                    {TALLER_CONFIG.ratingGoogle}
+                  </strong>{' '}
+                  ({TALLER_CONFIG.cantidadResenas} reseñas en Google) •{' '}
+                  <span className="text-zinc-300">{TALLER_CONFIG.ciudadZona}</span>
+                </span>
+              </div>
 
-            {/* Dos botones principales */}
-            <div className="mt-7 flex flex-col sm:flex-row gap-3 sm:items-center">
-              <a
-                href="#cotizador"
-                onClick={(e) => {
-                  e.preventDefault();
-                  irAlCotizador();
-                }}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-[#16A34A] hover:bg-[#15803D] active:bg-[#166534] text-white font-semibold text-base px-6 py-3.5 rounded-xl transition-colors shadow-lg shadow-black/40"
-              >
-                <MessageCircle className="w-5 h-5 shrink-0" aria-hidden="true" />
-                Pre-cotizar por WhatsApp
-              </a>
+              {/* Titular directo con jerarquía editorial marcada */}
+              <h1 className="text-[2rem] sm:text-5xl lg:text-[3.5rem] font-extrabold text-white tracking-[-0.025em] leading-[1.08]">
+                Diagnóstico preciso y reparación garantizada sin sorpresas.
+              </h1>
 
-              <a
-                href={TALLER_CONFIG.linkWaze}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-[#121215] hover:bg-[#1C1C21] active:bg-[#18181B] text-zinc-100 font-semibold text-base px-6 py-3.5 rounded-xl border border-[#27272A] hover:border-[#2563EB]/60 transition-colors"
-              >
-                <Navigation className="w-5 h-5 text-[#2563EB] shrink-0" aria-hidden="true" />
-                Cómo llegar (Waze)
-              </a>
-            </div>
+              {/* Subtítulo directo sin texto de relleno */}
+              <p className="mt-4 sm:mt-5 text-base sm:text-lg lg:text-[1.15rem] text-zinc-300 leading-relaxed max-w-2xl">
+                Presupuesto claro antes de desarmar tu vehículo. Mecánica confiable, repuestos de
+                calidad y entrega puntual para que vuelvas a rodar con seguridad.
+              </p>
 
-            {/* Indicadores rápidos de confianza */}
-            <div className="mt-7 pt-5 border-t border-[#27272A]/80 flex flex-wrap gap-x-6 gap-y-2.5 text-xs sm:text-sm text-zinc-400">
-              <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2 className="w-4 h-4 text-[#2563EB] shrink-0" aria-hidden="true" />
-                Presupuesto previo sin compromiso
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <Clock className="w-4 h-4 text-[#2563EB] shrink-0" aria-hidden="true" />
-                {TALLER_CONFIG.horario}
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <ShieldCheck className="w-4 h-4 text-[#2563EB] shrink-0" aria-hidden="true" />
-                Garantía real en mano de obra
-              </span>
+              {/* Dos botones principales */}
+              <div className="mt-7 sm:mt-8 flex flex-col sm:flex-row gap-3 sm:items-center">
+                <a
+                  href="#cotizador"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    irAlCotizador();
+                  }}
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-[#16A34A] hover:bg-[#15803D] active:bg-[#166534] active:scale-[0.98] text-white font-semibold text-base px-6 py-3.5 rounded-xl transition-all duration-150 shadow-lg shadow-black/45"
+                >
+                  <MessageCircle className="w-5 h-5 shrink-0" aria-hidden="true" />
+                  Pre-cotizar por WhatsApp
+                </a>
+
+                <a
+                  href={TALLER_CONFIG.linkWaze}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-[#121215]/90 backdrop-blur-sm hover:bg-[#1C1C21] active:bg-[#18181B] active:scale-[0.98] text-zinc-100 font-semibold text-base px-6 py-3.5 rounded-xl border border-[#27272A] hover:border-[#2563EB]/60 transition-all duration-150"
+                >
+                  <Navigation className="w-5 h-5 text-[#2563EB] shrink-0" aria-hidden="true" />
+                  Cómo llegar (Waze)
+                </a>
+              </div>
+
+              {/* Franja sobria de especificaciones del taller */}
+              <div className="mt-8 pt-6 border-t border-[#27272A]/80 flex flex-wrap gap-x-6 gap-y-2.5 text-xs sm:text-sm text-zinc-300">
+                <span className="inline-flex items-center gap-1.5">
+                  <CheckCircle2 className="w-4 h-4 text-[#2563EB] shrink-0" aria-hidden="true" />
+                  Presupuesto previo sin compromiso
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <Clock className="w-4 h-4 text-[#2563EB] shrink-0" aria-hidden="true" />
+                  {TALLER_CONFIG.horario}
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <ShieldCheck className="w-4 h-4 text-[#2563EB] shrink-0" aria-hidden="true" />
+                  Garantía real en mano de obra
+                </span>
+              </div>
             </div>
           </div>
         </section>
@@ -311,9 +420,9 @@ export default function App() {
         {/* ===================================================================
             3. PRE-COTIZADOR INTELIGENTE A WHATSAPP (#cotizador)
         =================================================================== */}
-        <section id="cotizador" className="py-10 sm:py-16 border-b border-[#27272A]">
-          <div className="max-w-3xl mx-auto px-4 sm:px-6">
-            <div className="bg-[#121215] border border-[#27272A] rounded-2xl overflow-hidden shadow-2xl shadow-black/50">
+        <section id="cotizador" className="py-12 sm:py-16 border-b border-[#27272A]">
+          <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="bg-[#121215] border border-[#27272A] hover:border-zinc-700/80 rounded-2xl overflow-hidden shadow-2xl shadow-black/50 transition-all duration-200 hover:-translate-y-0.5">
               {/* Barra superior de énfasis */}
               <div className="h-1 w-full bg-[#16A34A]" aria-hidden="true" />
 
@@ -350,7 +459,7 @@ export default function App() {
                       onChange={(e) => setServicio(e.target.value)}
                       className="w-full h-12 rounded-xl bg-[#09090B] border border-[#27272A] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/30 focus:outline-none px-3.5 text-base text-white transition-colors"
                     >
-                      {SERVICIOS_COTIZADOR.map((opcion) => (
+                      {opcionesServicios.map((opcion) => (
                         <option key={opcion} value={opcion} className="bg-[#09090B] text-white">
                           {opcion}
                         </option>
@@ -456,7 +565,7 @@ export default function App() {
                   <div className="pt-1">
                     <button
                       type="submit"
-                      className="w-full inline-flex items-center justify-center gap-2.5 bg-[#16A34A] hover:bg-[#15803D] active:bg-[#166534] text-white font-bold text-base px-6 py-4 rounded-xl transition-colors shadow-lg shadow-black/40 cursor-pointer"
+                      className="w-full inline-flex items-center justify-center gap-2.5 bg-[#16A34A] hover:bg-[#15803D] active:bg-[#166534] active:scale-[0.98] text-white font-bold text-base px-6 py-4 rounded-xl transition-all duration-150 shadow-lg shadow-black/40 cursor-pointer"
                     >
                       <MessageCircle className="w-5 h-5 shrink-0" aria-hidden="true" />
                       Enviar pre-cotización por WhatsApp
@@ -492,10 +601,10 @@ export default function App() {
         </section>
 
         {/* ===================================================================
-            4. GRID DE SERVICIOS (6 TARJETAS DESDE TALLER_CONFIG)
+            4. GRID DE SERVICIOS (ALIMENTADO DESDE src/clientes/*.json)
         =================================================================== */}
         <section id="servicios" className="py-12 sm:py-16 border-b border-[#27272A]">
-          <div className="max-w-5xl mx-auto px-4 sm:px-6">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="max-w-2xl">
               <span className="text-xs font-semibold uppercase tracking-widest text-[#2563EB]">
                 Especialidades del taller
@@ -514,7 +623,7 @@ export default function App() {
                 return (
                   <article
                     key={item.id || item.titulo}
-                    className="group bg-[#121215] border border-[#27272A] hover:border-[#2563EB]/60 rounded-xl p-5 flex flex-col justify-between transition-colors"
+                    className="group bg-[#121215] border border-[#27272A] hover:border-[#2563EB]/60 rounded-xl p-5 flex flex-col justify-between transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-black/30"
                   >
                     <div>
                       <div className="w-10 h-10 rounded-lg bg-[#09090B] border border-[#27272A] group-hover:border-[#2563EB]/50 flex items-center justify-center text-[#2563EB] transition-colors">
@@ -532,7 +641,7 @@ export default function App() {
                       <button
                         type="button"
                         onClick={() => irAlCotizador(item.servicioCotizador)}
-                        className="inline-flex items-center gap-1 text-xs sm:text-sm font-semibold text-[#2563EB] hover:text-blue-400 transition-colors cursor-pointer"
+                        className="inline-flex items-center gap-1 text-xs sm:text-sm font-semibold text-[#2563EB] hover:text-blue-400 active:scale-[0.98] transition-all duration-150 cursor-pointer"
                       >
                         Cotizar este servicio
                         <ChevronRight className="w-4 h-4" aria-hidden="true" />
@@ -546,10 +655,10 @@ export default function App() {
         </section>
 
         {/* ===================================================================
-            5. BLOQUE DE CONFIANZA Y GARANTÍA + 3 RESEÑAS REALES DE GOOGLE
+            5. BLOQUE DE CONFIANZA Y GARANTÍA + RESEÑAS REALES DE GOOGLE
         =================================================================== */}
         <section id="garantia" className="py-12 sm:py-16 bg-[#121215]/45 border-b border-[#27272A]">
-          <div className="max-w-5xl mx-auto px-4 sm:px-6">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="max-w-2xl">
               <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-[#F59E0B] bg-[#F59E0B]/10 border border-[#F59E0B]/25 px-2.5 py-1 rounded-md">
                 <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
@@ -565,7 +674,7 @@ export default function App() {
               {PILARES_CONFIANZA.map(({ titulo, descripcion, Icono }) => (
                 <div
                   key={titulo}
-                  className="bg-[#121215] border border-[#27272A] rounded-xl p-5"
+                  className="bg-[#121215] border border-[#27272A] hover:border-zinc-700 rounded-xl p-5 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-black/30"
                 >
                   <div className="w-10 h-10 rounded-lg bg-[#09090B] border border-[#27272A] flex items-center justify-center text-[#2563EB]">
                     <Icono className="w-5 h-5" aria-hidden="true" />
@@ -578,7 +687,7 @@ export default function App() {
               ))}
             </div>
 
-            {/* 3 Reseñas reales de Google Maps */}
+            {/* Reseñas reales de Google Maps */}
             <div className="mt-10 pt-8 border-t border-[#27272A]">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
                 <div>
@@ -607,32 +716,58 @@ export default function App() {
                 </a>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                {TALLER_CONFIG.resenasReales.map((resena, idx) => (
-                  <blockquote
-                    key={`${resena.autor}-${idx}`}
-                    className="bg-[#09090B] border border-[#27272A] rounded-xl p-5 flex flex-col justify-between"
-                  >
-                    <div>
-                      <div className="flex items-center justify-between gap-2">
-                        <Estrellas cantidad={resena.estrellas} size={14} />
-                        <span className="text-[11px] font-medium text-zinc-400 bg-[#121215] border border-[#27272A] px-2 py-0.5 rounded">
-                          Google
-                        </span>
+              {resenas.length > 0 ? (
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  {resenas.map((resena, idx) => (
+                    <blockquote
+                      key={`${resena.autor}-${idx}`}
+                      className="bg-[#09090B] border border-[#27272A] hover:border-zinc-700 rounded-xl p-5 flex flex-col justify-between transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-black/30"
+                    >
+                      <div>
+                        <div className="flex items-center justify-between gap-2">
+                          <Estrellas cantidad={resena.estrellas} size={14} />
+                          <span className="text-[11px] font-medium text-zinc-400 bg-[#121215] border border-[#27272A] px-2 py-0.5 rounded">
+                            Google
+                          </span>
+                        </div>
+                        <p className="mt-3 text-sm text-zinc-200 leading-relaxed">
+                          &ldquo;{resena.texto}&rdquo;
+                        </p>
                       </div>
-                      <p className="mt-3 text-sm text-zinc-200 leading-relaxed">
-                        &ldquo;{resena.texto}&rdquo;
-                      </p>
-                    </div>
-                    <footer className="mt-4 pt-3 border-t border-[#27272A]/70 flex items-center gap-2.5">
-                      <span className="w-7 h-7 rounded-full bg-[#121215] border border-[#27272A] text-xs font-bold text-zinc-200 flex items-center justify-center shrink-0">
-                        {resena.autor.charAt(0).toUpperCase()}
+                      <footer className="mt-4 pt-3 border-t border-[#27272A]/70 flex items-center gap-2.5">
+                        <span className="w-7 h-7 rounded-full bg-[#121215] border border-[#27272A] text-xs font-bold text-zinc-200 flex items-center justify-center shrink-0">
+                          {resena.autor.charAt(0).toUpperCase()}
+                        </span>
+                        <span className="text-sm font-semibold text-white">{resena.autor}</span>
+                      </footer>
+                    </blockquote>
+                  ))}
+                </div>
+              ) : (
+                <div className="bg-[#09090B] border border-[#27272A] hover:border-zinc-700 rounded-xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-all duration-200 hover:-translate-y-0.5">
+                  <div>
+                    <div className="flex items-center gap-2.5">
+                      <span className="text-2xl font-extrabold text-white">
+                        {TALLER_CONFIG.ratingGoogle}
                       </span>
-                      <span className="text-sm font-semibold text-white">{resena.autor}</span>
-                    </footer>
-                  </blockquote>
-                ))}
-              </div>
+                      <Estrellas cantidad={5} size={16} />
+                    </div>
+                    <p className="mt-1 text-sm text-zinc-400">
+                      Calificación pública respaldada por {TALLER_CONFIG.cantidadResenas} reseñas
+                      reales de clientes en Google Maps.
+                    </p>
+                  </div>
+                  <a
+                    href={TALLER_CONFIG.linkGoogleMaps}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="shrink-0 inline-flex items-center justify-center gap-2 bg-[#121215] hover:bg-[#1C1C21] active:scale-[0.98] text-zinc-100 font-semibold text-sm px-4 py-2.5 rounded-xl border border-[#27272A] hover:border-[#2563EB]/60 transition-all duration-150"
+                  >
+                    Leer reseñas en Google Maps
+                    <ExternalLink className="w-4 h-4 text-[#2563EB]" aria-hidden="true" />
+                  </a>
+                </div>
+              )}
             </div>
           </div>
         </section>
@@ -641,8 +776,8 @@ export default function App() {
             6. UBICACIÓN, HORARIOS Y MÉTODOS DE PAGO
         =================================================================== */}
         <section id="ubicacion" className="py-12 sm:py-16">
-          <div className="max-w-5xl mx-auto px-4 sm:px-6">
-            <div className="bg-[#121215] border border-[#27272A] rounded-2xl p-5 sm:p-8">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="bg-[#121215] border border-[#27272A] rounded-2xl p-5 sm:p-8 transition-all duration-200 hover:-translate-y-0.5">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                 {/* Información de ubicación, horario y contacto */}
                 <div className="lg:col-span-7 space-y-5">
@@ -720,9 +855,7 @@ export default function App() {
 
                 {/* Dos botones grandes de navegación */}
                 <div className="lg:col-span-5 bg-[#09090B] border border-[#27272A] rounded-xl p-5 space-y-3">
-                  <p className="text-sm font-semibold text-white">
-                    Llega directo sin perderte
-                  </p>
+                  <p className="text-sm font-semibold text-white">Llega directo sin perderte</p>
                   <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed">
                     Abre la ruta en tu app favorita de navegación y te esperamos en el taller.
                   </p>
@@ -732,7 +865,7 @@ export default function App() {
                       href={TALLER_CONFIG.linkWaze}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-full inline-flex items-center justify-center gap-2.5 bg-[#2563EB] hover:bg-blue-500 active:bg-blue-700 text-white font-bold text-base px-5 py-4 rounded-xl transition-colors shadow-md shadow-black/40"
+                      className="w-full inline-flex items-center justify-center gap-2.5 bg-[#2563EB] hover:bg-blue-500 active:bg-blue-700 active:scale-[0.98] text-white font-bold text-base px-5 py-4 rounded-xl transition-all duration-150 shadow-md shadow-black/40"
                     >
                       <Navigation className="w-5 h-5 shrink-0" aria-hidden="true" />
                       Abrir en Waze
@@ -742,7 +875,7 @@ export default function App() {
                       href={TALLER_CONFIG.linkGoogleMaps}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-full inline-flex items-center justify-center gap-2.5 bg-[#121215] hover:bg-[#1C1C21] active:bg-[#18181B] text-zinc-100 font-bold text-base px-5 py-4 rounded-xl border border-[#27272A] hover:border-[#2563EB]/60 transition-colors"
+                      className="w-full inline-flex items-center justify-center gap-2.5 bg-[#121215] hover:bg-[#1C1C21] active:bg-[#18181B] active:scale-[0.98] text-zinc-100 font-bold text-base px-5 py-4 rounded-xl border border-[#27272A] hover:border-[#2563EB]/60 transition-all duration-150"
                     >
                       <MapPin className="w-5 h-5 text-[#2563EB] shrink-0" aria-hidden="true" />
                       Abrir en Google Maps
@@ -757,7 +890,7 @@ export default function App() {
 
       {/* Footer minimalista con espacio extra en móvil para no quedar detrás de la barra fija */}
       <footer className="border-t border-[#27272A] bg-[#09090B] py-6 pb-24 md:pb-8">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-zinc-500">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-zinc-500">
           <p>
             © {new Date().getFullYear()} {TALLER_CONFIG.nombre}. Todos los derechos reservados.
           </p>
@@ -777,7 +910,7 @@ export default function App() {
             href={TALLER_CONFIG.linkWaze}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-1.5 bg-[#121215] active:bg-[#1C1C21] text-zinc-100 font-semibold text-xs sm:text-sm py-3 px-2.5 rounded-xl border border-[#27272A] whitespace-nowrap"
+            className="inline-flex items-center justify-center gap-1.5 bg-[#121215] active:bg-[#1C1C21] active:scale-[0.98] text-zinc-100 font-semibold text-xs sm:text-sm py-3 px-2.5 rounded-xl border border-[#27272A] whitespace-nowrap transition-all duration-150"
           >
             <Navigation className="w-4 h-4 text-[#2563EB] shrink-0" aria-hidden="true" />
             Cómo llegar
@@ -789,7 +922,7 @@ export default function App() {
               e.preventDefault();
               irAlCotizador();
             }}
-            className="inline-flex items-center justify-center gap-1.5 bg-[#16A34A] hover:bg-[#15803D] active:bg-[#166534] text-white font-semibold text-xs sm:text-sm py-3 px-2.5 rounded-xl shadow-md shadow-black/50 whitespace-nowrap"
+            className="inline-flex items-center justify-center gap-1.5 bg-[#16A34A] hover:bg-[#15803D] active:bg-[#166534] active:scale-[0.98] text-white font-semibold text-xs sm:text-sm py-3 px-2.5 rounded-xl shadow-md shadow-black/50 whitespace-nowrap transition-all duration-150"
           >
             <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
             Cotizar por WhatsApp

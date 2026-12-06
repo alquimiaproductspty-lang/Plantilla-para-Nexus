@@ -1,0 +1,68 @@
+{
+  "nombre": "Servicios Camilo",
+  "ciudadZona": "Arraiján Cabecera, Arraiján",
+  "direccionDetalle": "Arraiján Cabecera, sector 9, casa 8B, Arraiján",
+  "whatsappNumero": "50766152698",
+  "telefonoDisplay": "+507 6615-2698",
+  "ratingGoogle": "4.8",
+  "cantidadResenas": "24",
+  "horario": "Lun–Sáb: 8:00 AM – 6:00 PM • Dom: 9:00 AM – 4:00 PM",
+  "linkWaze": "https://waze.com/ul?q=Arraijan%20Cabecera%20Sector%209%20Arraijan%20Panama",
+  "linkGoogleMaps": "https://www.google.com/maps/search/?api=1&query=Servicios+Camilo+Arraijan+Cabecera+Sector+9+Panama",
+  "heroImageUrl": "",
+  "metodosPago": ["Yappy", "ACH", "Tarjeta", "Efectivo"],
+  "serviciosCotizador": [
+    "Mecánica General",
+    "Diagnóstico Computarizado",
+    "Reconstrucción de Motores",
+    "Mantenimiento Preventivo / Cambio de Aceite",
+    "Frenos",
+    "Suspensión y Tren Delantero",
+    "Otro"
+  ],
+  "especialidades": [
+    {
+      "id": "taller-multimarca",
+      "titulo": "Taller Multimarca",
+      "descripcion": "Atención técnica especializada para vehículos japoneses, coreanos y americanos.",
+      "servicioCotizador": "Mecánica General",
+      "icono": "mantenimiento"
+    },
+    {
+      "id": "mecanica-general",
+      "titulo": "Mecánica General",
+      "descripcion": "Soluciones mecánicas confiables con diagnóstico honesto y seguimiento claro.",
+      "servicioCotizador": "Mecánica General",
+      "icono": "mantenimiento"
+    },
+    {
+      "id": "diagnostico",
+      "titulo": "Diagnóstico Automotriz",
+      "descripcion": "Escaneo computarizado e inspección mecánica para ubicar la causa real de la falla.",
+      "servicioCotizador": "Diagnóstico Computarizado",
+      "icono": "escaneo"
+    },
+    {
+      "id": "reconstruccion-motores",
+      "titulo": "Reconstrucción de Motores",
+      "descripcion": "Desarme técnico, rectificación, ajuste y armado completo de motores con garantía.",
+      "servicioCotizador": "Reconstrucción de Motores",
+      "icono": "transmision"
+    },
+    {
+      "id": "mantenimiento-preventivo",
+      "titulo": "Mantenimiento Preventivo",
+      "descripcion": "Cambio de aceite, filtros, correas y revisión general para evitar averías costosas.",
+      "servicioCotizador": "Mantenimiento Preventivo / Cambio de Aceite",
+      "icono": "frenos"
+    },
+    {
+      "id": "frenos-suspension",
+      "titulo": "Frenos y Suspensión",
+      "descripcion": "Mantenimiento de sistema de frenos, amortiguadores y tren delantero para conducción segura.",
+      "servicioCotizador": "Suspensión y Tren Delantero",
+      "icono": "suspension"
+    }
+  ],
+  "resenasReales": []
+}

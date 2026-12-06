@@ -1,0 +1,68 @@
+{
+  "nombre": "SERVI AUTO Y LLANTAS",
+  "ciudadZona": "Vista Alegre, Arraiján",
+  "direccionDetalle": "Taller Expo Llantas, Vista Alegre, Arraiján",
+  "whatsappNumero": "50761551809",
+  "telefonoDisplay": "+507 6155-1809",
+  "ratingGoogle": "4.8",
+  "cantidadResenas": "43",
+  "horario": "Lun–Sáb: 8:00 AM – 5:00 PM",
+  "linkWaze": "https://waze.com/ul?q=Taller%20Expo%20Llantas%20Vista%20Alegre%20Arraijan%20Panama",
+  "linkGoogleMaps": "https://www.google.com/maps/search/?api=1&query=SERVI+AUTO+Y+LLANTAS+Taller+Expo+Llantas+Vista+Alegre+Arraijan+Panama",
+  "heroImageUrl": "",
+  "metodosPago": ["Yappy", "ACH", "Tarjeta", "Efectivo"],
+  "serviciosCotizador": [
+    "Mantenimiento Preventivo / Cambio de Aceite",
+    "Llantas Nuevas",
+    "Alineamiento y Balanceo",
+    "Mecánica General",
+    "Frenos",
+    "Suspensión y Tren Delantero",
+    "Otro"
+  ],
+  "especialidades": [
+    {
+      "id": "mecanica-general",
+      "titulo": "Mecánica General",
+      "descripcion": "Diagnóstico y reparación integral de motor, frenos y componentes clave para uso diario.",
+      "servicioCotizador": "Mecánica General",
+      "icono": "mantenimiento"
+    },
+    {
+      "id": "llantas-nuevas",
+      "titulo": "Llantas Nuevas",
+      "descripcion": "Venta e instalación de llantas nuevas para sedán, SUV y pick-up con montaje seguro.",
+      "servicioCotizador": "Llantas Nuevas",
+      "icono": "frenos"
+    },
+    {
+      "id": "alineamiento",
+      "titulo": "Alineamiento",
+      "descripcion": "Ajuste de geometría de dirección para evitar desgaste irregular y mejorar estabilidad.",
+      "servicioCotizador": "Alineamiento y Balanceo",
+      "icono": "suspension"
+    },
+    {
+      "id": "balanceo",
+      "titulo": "Balanceo",
+      "descripcion": "Balanceo computarizado de ruedas para eliminar vibraciones en el volante en carretera.",
+      "servicioCotizador": "Alineamiento y Balanceo",
+      "icono": "transmision"
+    },
+    {
+      "id": "cambio-aceite",
+      "titulo": "Cambio de Aceite",
+      "descripcion": "Cambio rápido de aceite, filtro y revisión preventiva de niveles y fluidos.",
+      "servicioCotizador": "Mantenimiento Preventivo / Cambio de Aceite",
+      "icono": "mantenimiento"
+    },
+    {
+      "id": "frenos-revision",
+      "titulo": "Frenos y Tren Delantero",
+      "descripcion": "Inspección y reemplazo de pastillas, discos y componentes de suspensión para frenado firme.",
+      "servicioCotizador": "Frenos",
+      "icono": "escaneo"
+    }
+  ],
+  "resenasReales": []
+}
