@@ -314,14 +314,14 @@ export default function App() {
           id="inicio"
           className="relative overflow-hidden bg-[#09090B] min-h-[540px] sm:min-h-[580px] lg:min-h-[640px] flex items-center"
         >
-          {/* Imagen de fondo con enfoque preciso y Ken Burns suave */}
+          {/* Imagen de fondo con enfoque preciso y Ken Burns cinematográfico */}
           <img
             src={heroImage}
             alt=""
             loading="eager"
             decoding="async"
             onError={handleHeroImgError}
-            className="absolute inset-0 w-full h-full object-cover object-[72%_center] md:object-center z-0 animate-ken-burns"
+            className="absolute inset-0 w-full h-full object-cover object-[72%_center] md:object-center z-0 animate-hero-kenburns"
           />
 
           {/* Degradado direccional móvil (oscuro abajo -> foto visible arriba) */}

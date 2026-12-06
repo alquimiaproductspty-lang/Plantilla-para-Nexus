@@ -17,19 +17,19 @@
 }
 
 /* ============================================================================
-   HERO KEN BURNS: SLOW SMOOTH ZOOM (scale 1 -> 1.05, 20s alternate)
+   HERO KEN BURNS: MOVIMIENTO CINEMATOGRÁFICO FLUIDO (14s ALTERNADO)
 ============================================================================ */
-@keyframes kenBurns {
+@keyframes heroKenBurns {
   0% {
-    transform: scale(1);
+    transform: scale(1) translate3d(0, 0, 0);
   }
   100% {
-    transform: scale(1.05);
+    transform: scale(1.08) translate3d(-1.5%, -1%, 0);
   }
 }
 
-.animate-ken-burns {
-  animation: kenBurns 20s ease-in-out infinite alternate;
+.animate-hero-kenburns {
+  animation: heroKenBurns 14s ease-in-out infinite alternate;
   will-change: transform;
 }
 
@@ -59,10 +59,4 @@
 /* Safe area bottom padding for notched mobile devices */
 .pb-safe {
   padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .animate-ken-burns {
-    animation: none;
-  }
 }
