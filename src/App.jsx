@@ -242,6 +242,10 @@ export default function App() {
   };
 
   const telefonoHref = `tel:${TALLER_CONFIG.telefonoDisplay.replace(/[^+\d]/g, '')}`;
+  const whatsappNumeroActivo = TALLER_CONFIG.whatsappNumero || TALLER_CONFIG.whatsapp || '';
+  const whatsappDirectoHeaderHref = `https://wa.me/${whatsappNumeroActivo}?text=${encodeURIComponent(
+    `Hola ${TALLER_CONFIG.nombre}, vi su página web y quisiera hacer una consulta directa.`
+  )}`;
 
   return (
     <div className="min-h-screen bg-[#09090B] text-zinc-100 flex flex-col">
@@ -291,13 +295,11 @@ export default function App() {
             ))}
           </nav>
 
-          {/* CTA compacto de WhatsApp */}
+          {/* CTA compacto directo a WhatsApp */}
           <a
-            href="#cotizador"
-            onClick={(e) => {
-              e.preventDefault();
-              irAlCotizador();
-            }}
+            href={whatsappDirectoHeaderHref}
+            target="_blank"
+            rel="noopener noreferrer"
             className="shrink-0 inline-flex items-center justify-center gap-1.5 bg-[#16A34A] hover:bg-[#15803D] active:bg-[#166534] active:scale-[0.98] text-white text-xs sm:text-sm font-semibold px-3 sm:px-4 py-2 rounded-lg transition-all duration-150 shadow-sm shadow-black/40 whitespace-nowrap"
           >
             <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
